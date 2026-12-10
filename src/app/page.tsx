@@ -1,31 +1,28 @@
-"use client";
+import Hero from "@/components/landing/Hero";
+import TempleDivider from "@/components/landing/TempleDivider";
+import CraftStrip from "@/components/landing/CraftStrip";
+import LegacySection from "@/components/landing/LegacySection";
+import OccasionsSection from "@/components/landing/OccasionsSection";
+import WhySection from "@/components/landing/WhySection";
+import ProcessSection from "@/components/landing/ProcessSection";
+import TestimonialSection from "@/components/landing/TestimonialSection";
+import CollectionsSection from "@/components/landing/CollectionsSection";
+import CtaSection from "@/components/landing/CtaSection";
 
-import { useEffect, useState } from "react";
-import ScrollProgress from "@/components/ScrollProgress";
-import SectionRenderer from "@/components/sections/SectionRenderer";
-
-export default function HomePage() {
-  const [sections, setSections] = useState<Record<string, unknown> | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetch("/api/sections")
-      .then((r) => r.json())
-      .then((data) => { setSections(data); })
-      .catch(() => { setSections(null); })
-      .finally(() => setLoading(false));
-  }, []);
-
+export default function Home() {
   return (
     <>
-      <ScrollProgress />
-      {loading ? (
-        <div className="min-h-dvh flex items-center justify-center">
-          <div className="w-8 h-8 border-2 rounded-full animate-spin" style={{ borderColor: "#534344", borderTopColor: "#C6A972" }} />
-        </div>
-      ) : (
-        <SectionRenderer sections={sections as any} />
-      )}
+      <Hero />
+      <TempleDivider />
+      <CraftStrip />
+      <LegacySection />
+      <OccasionsSection />
+      <TempleDivider />
+      <WhySection />
+      <ProcessSection />
+      <TestimonialSection />
+      <CollectionsSection />
+      <CtaSection />
     </>
   );
 }

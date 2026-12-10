@@ -34,53 +34,57 @@ export default function CollectionsPage() {
 
   return (
     <>
-      {/* Header */}
-      <header className="max-w-[1440px] mx-auto px-5 md:px-20 pt-32 pb-8 md:pt-48 md:pb-16 text-center">
-        <h1
-          className="text-[28px] sm:text-[38px] md:text-[54px] lg:text-[64px] font-medium leading-[1.15] md:leading-none text-on-surface mb-4"
-          style={{ fontFamily: "var(--font-playfair-display)" }}
+      <header className="max-w-[1280px] mx-auto px-5 md:px-10 pt-12 md:pt-20 pb-8 md:pb-10 text-center">
+        <span
+          className="inline-block text-[12px]"
+          style={{ border: "1px solid #E4D3BA", padding: "6px 12px", color: "#5A464B" }}
         >
           Our Collections
+        </span>
+        <h1 className="mt-[18px] mb-0 font-anton uppercase text-[34px] sm:text-[44px] md:text-[clamp(40px,5vw,60px)] leading-[1.06]">
+          Curated textiles
         </h1>
         <p
-          className="text-[13px] md:text-[15px] leading-relaxed text-on-surface-variant/80 max-w-xl md:max-w-2xl mx-auto"
-          style={{ fontFamily: "var(--font-inter)" }}
+          className="mt-4 mb-0 text-[14px] md:text-[15px] leading-[1.7] max-w-[560px] mx-auto"
+          style={{ color: "#5A464B" }}
         >
           Curated groups of artisanal textiles, each telling a unique story of
           Indian heritage and craftsmanship.
         </p>
       </header>
 
-      {/* Collections Grid */}
-      <main className="max-w-[1440px] mx-auto px-5 md:px-20 pb-[120px]">
+      <main className="max-w-[1280px] mx-auto px-5 md:px-10 pb-20 md:pb-[120px]">
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="animate-pulse rounded-2xl overflow-hidden" style={{ background: "#15130d" }}>
-                <div className="aspect-[16/10]" style={{ background: "#222018" }} />
-                <div className="p-6 space-y-3">
-                  <div className="h-6 w-48 rounded" style={{ background: "#222018" }} />
-                  <div className="h-4 w-64 rounded" style={{ background: "#222018" }} />
+              <div
+                key={i}
+                className="animate-pulse bg-white"
+                style={{ border: "1px solid #E4D3BA" }}
+              >
+                <div className="aspect-[16/10]" style={{ background: "#F2E6D4" }} />
+                <div className="p-5 space-y-3">
+                  <div className="h-5 w-48" style={{ background: "#F2E6D4" }} />
+                  <div className="h-3.5 w-64" style={{ background: "#F7EFE3" }} />
                 </div>
               </div>
             ))}
           </div>
         ) : collections.length === 0 ? (
           <div className="text-center py-24">
-            <p className="text-[13px] text-on-surface-variant/60" style={{ fontFamily: "var(--font-inter)" }}>
+            <p className="text-[14px]" style={{ color: "#5A464B" }}>
               Collections coming soon.
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
             {collections.map((col) => (
               <Link
                 key={col.id}
                 href={`/collections/${col.slug}`}
-                className="group block rounded-2xl overflow-hidden transition-all duration-500 hover:shadow-[0_8px_40px_rgba(198,169,114,0.08)]"
-                style={{ background: "#15130d" }}
+                className="group block bg-white transition-transform duration-500 hover:-translate-y-1"
+                style={{ border: "1px solid #E4D3BA" }}
               >
-                {/* Cover Image */}
                 <div className="relative aspect-[16/10] overflow-hidden">
                   {col.cover_image ? (
                     <Image
@@ -91,64 +95,31 @@ export default function CollectionsPage() {
                       sizes="(max-width: 768px) 100vw, 50vw"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center" style={{ background: "#222018" }}>
-                      <span className="text-[48px]" style={{ color: "#534344" }}>✦</span>
+                    <div className="kolam w-full h-full flex items-center justify-center">
+                      <span className="font-anton text-[40px]" style={{ color: "#E9C27A" }}>
+                        ✦
+                      </span>
                     </div>
                   )}
-                  {/* Overlay gradient on hover */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-                  {/* Mobile: Title + count overlaid on image */}
-                  <div className="absolute bottom-0 left-0 right-0 p-5 md:hidden">
-                    <h2
-                      className="text-[22px] font-medium text-white mb-1"
-                      style={{ fontFamily: "var(--font-playfair-display)" }}
-                    >
-                      {col.name}
-                    </h2>
-                    <span
-                      className="text-[10px] uppercase tracking-[0.15em] text-white/70 font-semibold"
-                      style={{ fontFamily: "var(--font-inter)" }}
-                    >
-                      {col.product_count} {col.product_count === 1 ? "piece" : "pieces"}
-                    </span>
-                  </div>
-
-                  {/* Desktop: Explore pill on hover */}
-                  <div className="absolute inset-0 hidden md:flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                    <span
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-[11px] uppercase tracking-[0.12em] font-semibold bg-secondary text-[#0B0B0C]"
-                      style={{ fontFamily: "var(--font-inter)" }}
-                    >
-                      Explore
-                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                        <path d="M2.5 6H9.5M9.5 6L6.5 3M9.5 6L6.5 9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </span>
-                  </div>
                 </div>
 
-                {/* Desktop: Info below image */}
-                <div className="hidden md:flex items-center justify-between p-6 md:p-8">
-                  <div className="flex-1 min-w-0">
-                    <h2
-                      className="text-[20px] md:text-[24px] font-medium mb-1 text-on-surface group-hover:text-secondary transition-colors"
-                      style={{ fontFamily: "var(--font-playfair-display)" }}
-                    >
+                <div className="flex items-center justify-between gap-4 px-5 py-[18px]">
+                  <div className="min-w-0">
+                    <h2 className="m-0 font-anton uppercase text-[20px] md:text-[24px] leading-tight transition-colors group-hover:text-[#B8862B]">
                       {col.name}
                     </h2>
                     {col.description && (
                       <p
-                        className="text-[13px] md:text-[14px] leading-relaxed text-on-surface-variant/70 line-clamp-2"
-                        style={{ fontFamily: "var(--font-inter)" }}
+                        className="mt-1 mb-0 text-[13px] leading-[1.55] line-clamp-2"
+                        style={{ color: "#5A464B" }}
                       >
                         {col.description}
                       </p>
                     )}
                   </div>
                   <span
-                    className="text-[11px] uppercase tracking-[0.15em] text-secondary/80 font-semibold shrink-0 ml-4"
-                    style={{ fontFamily: "var(--font-inter)" }}
+                    className="shrink-0 text-[12px] uppercase font-semibold"
+                    style={{ letterSpacing: ".12em", color: "#5E0F28" }}
                   >
                     {col.product_count} {col.product_count === 1 ? "piece" : "pieces"}
                   </span>

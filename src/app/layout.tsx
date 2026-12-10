@@ -1,9 +1,18 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Montserrat, Inter } from "next/font/google";
+import {
+  Playfair_Display,
+  Montserrat,
+  Inter,
+  Anton,
+  Cormorant_Garamond,
+  Noto_Sans_Tamil,
+  Noto_Sans_Telugu,
+  Noto_Sans_Kannada,
+  Noto_Sans_Malayalam,
+} from "next/font/google";
 import "./globals.css";
 import SiteLayout from "@/components/SiteLayout";
 import SmoothScroll from "@/components/SmoothScroll";
-import WebGLCanvas from "@/components/WebGLCanvas";
 
 const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
@@ -23,10 +32,58 @@ const montserrat = Montserrat({
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal"],
   display: "swap",
   variable: "--font-inter",
+});
+
+const anton = Anton({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  variable: "--font-anton",
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500"],
+  style: ["italic"],
+  display: "swap",
+  variable: "--font-cormorant",
+});
+
+// Script faces for the multilingual greeting line only — never preload them.
+const notoTamil = Noto_Sans_Tamil({
+  subsets: ["tamil"],
+  weight: ["400"],
+  display: "swap",
+  preload: false,
+  variable: "--font-noto-tamil",
+});
+
+const notoTelugu = Noto_Sans_Telugu({
+  subsets: ["telugu"],
+  weight: ["400"],
+  display: "swap",
+  preload: false,
+  variable: "--font-noto-telugu",
+});
+
+const notoKannada = Noto_Sans_Kannada({
+  subsets: ["kannada"],
+  weight: ["400"],
+  display: "swap",
+  preload: false,
+  variable: "--font-noto-kannada",
+});
+
+const notoMalayalam = Noto_Sans_Malayalam({
+  subsets: ["malayalam"],
+  weight: ["400"],
+  display: "swap",
+  preload: false,
+  variable: "--font-noto-malayalam",
 });
 
 export const metadata: Metadata = {
@@ -67,7 +124,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${playfairDisplay.variable} ${montserrat.variable} ${inter.variable}`}>
+    <html
+      lang="en"
+      className={`${playfairDisplay.variable} ${montserrat.variable} ${inter.variable} ${anton.variable} ${cormorant.variable} ${notoTamil.variable} ${notoTelugu.variable} ${notoKannada.variable} ${notoMalayalam.variable}`}
+    >
       <head>
         <link
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
@@ -88,7 +148,6 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-background text-foreground antialiased">
-        <WebGLCanvas />
         <SmoothScroll>
           <SiteLayout>{children}</SiteLayout>
         </SmoothScroll>

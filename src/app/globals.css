@@ -1,62 +1,62 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #0B0B0C;
-  --color-foreground: #e8e2d6;
+  --color-background: #FAF3E8;
+  --color-foreground: #2A1A1F;
 
-  --color-surface: #15130d;
-  --color-surface-dim: #15130d;
-  --color-surface-bright: #3c3931;
-  --color-surface-container-lowest: #100e08;
-  --color-surface-container-low: #1d1c14;
-  --color-surface-container: #222018;
-  --color-surface-container-high: #2c2a22;
-  --color-surface-container-highest: #37352d;
-  --color-surface-variant: #37352d;
-  --color-surface-tint: #ffb2b9;
+  --color-surface: #FFFFFF;
+  --color-surface-dim: #F7EFE3;
+  --color-surface-bright: #FFFFFF;
+  --color-surface-container-lowest: #F2E6D4;
+  --color-surface-container-low: #F7EFE3;
+  --color-surface-container: #FFFFFF;
+  --color-surface-container-high: #F2E6D4;
+  --color-surface-container-highest: #EFE2CE;
+  --color-surface-variant: #F2E6D4;
+  --color-surface-tint: #5E0F28;
 
-  --color-on-surface: #e8e2d6;
-  --color-on-surface-variant: #d9c1c2;
-  --color-on-background: #e8e2d6;
+  --color-on-surface: #2A1A1F;
+  --color-on-surface-variant: #5A464B;
+  --color-on-background: #2A1A1F;
 
-  --color-primary: #ffb2b9;
-  --color-primary-container: #4a0e1a;
-  --color-on-primary: #591a25;
-  --color-on-primary-container: #c9737d;
-  --color-primary-fixed: #ffdadc;
-  --color-primary-fixed-dim: #ffb2b9;
-  --color-on-primary-fixed: #3d0411;
-  --color-on-primary-fixed-variant: #76303a;
-  --color-inverse-primary: #934751;
+  --color-primary: #5E0F28;
+  --color-primary-container: #F2E6D4;
+  --color-on-primary: #FFFFFF;
+  --color-on-primary-container: #5E0F28;
+  --color-primary-fixed: #EBD3DA;
+  --color-primary-fixed-dim: #D4A24C;
+  --color-on-primary-fixed: #24060F;
+  --color-on-primary-fixed-variant: #7A5A1A;
+  --color-inverse-primary: #E9C27A;
 
-  --color-secondary: #e1c389;
-  --color-secondary-container: #584416;
-  --color-on-secondary: #402d02;
-  --color-on-secondary-container: #cfb17a;
-  --color-secondary-fixed: #ffdea3;
-  --color-secondary-fixed-dim: #e1c389;
-  --color-on-secondary-fixed: #261900;
-  --color-on-secondary-fixed-variant: #584416;
+  --color-secondary: #B8862B;
+  --color-secondary-container: #E9C27A;
+  --color-on-secondary: #24060F;
+  --color-on-secondary-container: #5E0F28;
+  --color-secondary-fixed: #F2E6D4;
+  --color-secondary-fixed-dim: #D4A24C;
+  --color-on-secondary-fixed: #24060F;
+  --color-on-secondary-fixed-variant: #7A5A1A;
 
-  --color-tertiary: #d5c5a8;
-  --color-tertiary-container: #2d2411;
-  --color-on-tertiary: #392f1b;
-  --color-on-tertiary-container: #998b71;
-  --color-tertiary-fixed: #f2e0c3;
-  --color-tertiary-fixed-dim: #d5c5a8;
-  --color-on-tertiary-fixed: #231a08;
-  --color-on-tertiary-fixed-variant: #504530;
+  --color-tertiary: #7A5A1A;
+  --color-tertiary-container: #F2E6D4;
+  --color-on-tertiary: #FFFFFF;
+  --color-on-tertiary-container: #5A464B;
+  --color-tertiary-fixed: #FAF3E8;
+  --color-tertiary-fixed-dim: #E4D3BA;
+  --color-on-tertiary-fixed: #2A1A1F;
+  --color-on-tertiary-fixed-variant: #5A464B;
 
-  --color-error: #ffb4ab;
-  --color-error-container: #93000a;
-  --color-on-error: #690005;
-  --color-on-error-container: #ffdad6;
+  --color-error: #B3261E;
+  --color-error-container: #F9DEDC;
+  --color-on-error: #FFFFFF;
+  --color-on-error-container: #8C1D18;
 
-  --color-outline: #a18c8d;
-  --color-outline-variant: #534344;
+  --color-outline: #C9AE86;
+  --color-outline-variant: #E4D3BA;
 
-  --color-inverse-surface: #e8e2d6;
-  --color-inverse-on-surface: #333028;
+  --color-inverse-surface: #24060F;
+  --color-inverse-on-surface: #FAF3E8;
 
   --font-display-lg: var(--font-playfair-display);
   --font-display-md: var(--font-playfair-display);
@@ -72,7 +72,7 @@
 html {
   scroll-behavior: smooth;
   scrollbar-width: thin;
-  scrollbar-color: #C6A972 #0B0B0C;
+  scrollbar-color: #B8862B #FAF3E8;
   overflow-x: hidden;
   max-width: 100%;
 }
@@ -84,23 +84,23 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B0B0C;
+  background: #FAF3E8;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #C6A972;
+  background: #B8862B;
   border-radius: 3px;
-  border: 1px solid #0B0B0C;
+  border: 1px solid #FAF3E8;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #ffdea3;
+  background: #D4A24C;
 }
 
 body {
-  background-color: #0B0B0C;
-  color: #e8e2d6;
-  font-family: var(--font-inter), sans-serif;
+  background-color: #FAF3E8;
+  color: #2A1A1F;
+  font-family: var(--font-inter), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -109,8 +109,8 @@ body {
 }
 
 ::selection {
-  background-color: #e1c389;
-  color: #15130d;
+  background-color: #5E0F28;
+  color: #FAF3E8;
 }
 
 .material-symbols-outlined {
@@ -127,78 +127,39 @@ body {
 
 /* Glass Panel */
 .glass-panel {
-  background: rgba(21, 21, 24, 0.8);
+  background: rgba(250, 243, 232, 0.82);
   backdrop-filter: blur(20px);
-  border: 1px solid #2E2A25;
+  border: 1px solid #E4D3BA;
 }
 
 /* Gold Border */
 .gold-border {
-  border: 0.5px solid #C6A972;
+  border: 1px solid #D4A24C;
 }
 
-/* Premium Primary Button with Sheen Effect */
+/* Premium Primary Button */
 .btn-primary {
   position: relative;
-  background-color: #4A0E1A;
-  color: #e8e2d6;
-  overflow: hidden;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 1;
-}
-.btn-primary::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -150%;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.25) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  transform: skewX(-25deg);
-}
-.btn-primary:hover::before {
-  left: 150%;
-  transition: left 0.75s cubic-bezier(0.01, 0.56, 0.3, 1);
+  background-color: #D4A24C;
+  color: #24060F;
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 .btn-primary:hover {
-  background-color: #5d1624;
-  box-shadow: 0 8px 30px rgba(74, 14, 26, 0.5), 0 0 15px rgba(198, 169, 114, 0.2);
+  background-color: #E9C27A;
+  box-shadow: 0 10px 26px rgba(94, 15, 40, 0.16);
   transform: translateY(-2px);
 }
 
-/* Premium Secondary Button with Gold Draw */
+/* Secondary Button — maroon outline */
 .btn-secondary {
   position: relative;
-  border: 0.5px solid #C6A972;
-  color: #C6A972;
+  border: 1px solid #5E0F28;
+  color: #5E0F28;
   background-color: transparent;
-  z-index: 1;
-  overflow: hidden;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.btn-secondary::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-color: rgba(198, 169, 114, 0.08);
-  transform: scaleX(0);
-  transform-origin: right;
-  z-index: -1;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.btn-secondary:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
+  transition: background-color 0.3s ease, transform 0.3s ease;
 }
 .btn-secondary:hover {
-  color: #ffdea3;
-  border-color: #ffdea3;
-  box-shadow: 0 8px 25px rgba(198, 169, 114, 0.15);
+  background-color: rgba(94, 15, 40, 0.06);
   transform: translateY(-2px);
 }
 
@@ -235,7 +196,7 @@ body {
   height: 1px;
   bottom: -2px;
   left: 0;
-  background-color: #C6A972;
+  background-color: #5E0F28;
   transition: width 0.3s ease;
 }
 .nav-link:hover::after {
@@ -306,23 +267,23 @@ video {
 /* Premium Gold Divider */
 .gold-divider {
   height: 1px;
-  background: linear-gradient(to right, transparent, #C6A972, transparent);
+  background: linear-gradient(to right, transparent, #D4A24C, transparent);
 }
 
 /* Gold Text Shadow */
 .text-shadow-gold {
-  text-shadow: 0 0 20px rgba(198, 169, 114, 0.5), 0 0 40px rgba(198, 169, 114, 0.2);
+  text-shadow: 0 0 20px rgba(212, 162, 76, 0.45), 0 0 40px rgba(212, 162, 76, 0.2);
 }
 
 /* Gold Text Shine */
 .text-shine-gold {
   background: linear-gradient(
     to right,
-    #e1c389 10%,
-    #ffdea3 30%,
-    #C6A972 50%,
-    #ffdea3 70%,
-    #e1c389 90%
+    #B8862B 10%,
+    #E9C27A 30%,
+    #D4A24C 50%,
+    #E9C27A 70%,
+    #B8862B 90%
   );
   background-size: 200% auto;
   color: transparent;
@@ -353,7 +314,7 @@ video {
 
 /* Focus Visible - Keyboard Accessibility */
 :focus-visible {
-  outline: 2px solid #e1c389;
+  outline: 2px solid #5E0F28;
   outline-offset: 2px;
 }
 button:focus-visible,
@@ -361,7 +322,7 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #e1c389;
+  outline: 2px solid #5E0F28;
   outline-offset: 2px;
 }
 
@@ -395,5 +356,120 @@ textarea:focus-visible {
   section {
     content-visibility: auto;
     contain-intrinsic-size: auto 600px;
+  }
+}
+
+/* ==========================================================================
+   Aksharkala heritage design system — cream, maroon, gold
+   ========================================================================== */
+
+.font-anton {
+  font-family: var(--font-anton), Impact, sans-serif;
+  font-weight: 400;
+}
+.font-cormorant {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+.font-tamil {
+  font-family: var(--font-noto-tamil), var(--font-inter), sans-serif;
+}
+.font-telugu {
+  font-family: var(--font-noto-telugu), var(--font-inter), sans-serif;
+}
+.font-kannada {
+  font-family: var(--font-noto-kannada), var(--font-inter), sans-serif;
+}
+.font-malayalam {
+  font-family: var(--font-noto-malayalam), var(--font-inter), sans-serif;
+}
+
+/* Gopuram tile band */
+.temple {
+  height: 64px;
+  background: url("/landing/temple.svg") 0 0 / 56px 64px repeat-x;
+}
+
+/* Hero — silk photograph under deep maroon wash */
+.hero-art {
+  background:
+    linear-gradient(0deg, rgba(36, 6, 15, 0.88) 0%, rgba(36, 6, 15, 0) 30%),
+    linear-gradient(
+      90deg,
+      rgba(46, 7, 20, 0.96) 0%,
+      rgba(58, 9, 26, 0.88) 34%,
+      rgba(58, 9, 26, 0.35) 58%,
+      rgba(58, 9, 26, 0) 78%
+    ),
+    url("/landing/hero-1600.webp") 62% center / cover,
+    #5e0f28;
+}
+
+.hero-silk {
+  background:
+    linear-gradient(180deg, rgba(46, 7, 20, 0.82), rgba(58, 9, 26, 0.9)),
+    url("/landing/hero-1600.webp") center 30% / cover,
+    #5e0f28;
+}
+
+/* Kolam dot ground */
+.kolam {
+  background:
+    radial-gradient(circle, rgba(212, 162, 76, 0.42) 1.6px, transparent 2.2px) 0 0 / 24px
+      24px,
+    linear-gradient(115deg, #34081a 0%, #5e0f28 60%, #6e1a33 100%);
+}
+
+.cream-butta {
+  background: #f2e6d4;
+}
+
+.cta-bg {
+  background:
+    linear-gradient(90deg, rgba(40, 6, 18, 0.94), rgba(94, 15, 40, 0.7)),
+    url("/landing/tools.webp") center / cover;
+}
+
+/* Text link that dims on hover, like the design */
+.link-soft:hover {
+  opacity: 0.85;
+}
+
+/* Admin dashboard keeps the original dark palette */
+.theme-admin {
+  --color-background: #0b0b0c;
+  --color-foreground: #e8e2d6;
+  --color-surface: #15130d;
+  --color-surface-dim: #15130d;
+  --color-surface-bright: #3c3931;
+  --color-surface-container-lowest: #100e08;
+  --color-surface-container-low: #1d1c14;
+  --color-surface-container: #222018;
+  --color-surface-container-high: #2c2a22;
+  --color-surface-container-highest: #37352d;
+  --color-surface-variant: #37352d;
+  --color-on-surface: #e8e2d6;
+  --color-on-surface-variant: #d9c1c2;
+  --color-on-background: #e8e2d6;
+  --color-primary: #ffb2b9;
+  --color-primary-container: #4a0e1a;
+  --color-on-primary: #591a25;
+  --color-on-primary-container: #c9737d;
+  --color-secondary: #e1c389;
+  --color-secondary-container: #584416;
+  --color-on-secondary: #402d02;
+  --color-on-secondary-container: #cfb17a;
+  --color-tertiary: #d5c5a8;
+  --color-outline: #a18c8d;
+  --color-outline-variant: #534344;
+  --color-inverse-surface: #e8e2d6;
+  --color-inverse-on-surface: #333028;
+  background-color: #0b0b0c;
+  color: #e8e2d6;
+}
+
+@media (max-width: 767px) {
+  .temple {
+    height: 44px;
+    background-size: 38px 44px;
   }
 }

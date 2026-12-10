@@ -62,10 +62,12 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <AdminAuthProvider>
-      <ToastProvider>
-        <AdminLayoutInner>{children}</AdminLayoutInner>
-      </ToastProvider>
-    </AdminAuthProvider>
+    <div className="theme-admin">
+      <AdminAuthProvider>
+        <ToastProvider>
+          <AdminLayoutInner>{children}</AdminLayoutInner>
+        </ToastProvider>
+      </AdminAuthProvider>
+    </div>
   );
 }

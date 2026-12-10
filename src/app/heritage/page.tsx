@@ -41,8 +41,17 @@ export default function HeritagePage() {
             className="absolute inset-0 w-full h-full object-cover scale-100 md:scale-110"
             style={{ border: 0 }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 md:via-background/60 to-transparent" />
-          <div className="absolute inset-0 bg-background/10 md:bg-background/30" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(0deg, rgba(36,6,15,.92) 0%, rgba(36,6,15,.7) 34%, rgba(36,6,15,.32) 62%, rgba(36,6,15,.12) 100%)",
+            }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{ background: "rgba(58,9,26,.18)" }}
+          />
         </div>
 
         {/* Mute/Unmute Button */}
@@ -70,16 +79,16 @@ export default function HeritagePage() {
         <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 md:px-20">
           <ScrollReveal delay={200}>
             <p
-              className="text-[11px] tracking-[0.2em] uppercase text-secondary mb-4"
-              style={{ fontFamily: "var(--font-inter)", fontWeight: 600 }}
+              className="text-[11px] tracking-[0.2em] uppercase mb-4"
+              style={{ fontFamily: "var(--font-inter)", fontWeight: 600, color: "#E9C27A" }}
             >
               Our Legacy
             </p>
           </ScrollReveal>
           <ScrollReveal delay={400}>
             <h1
-              className="text-[22px] md:text-[36px] lg:text-[52px] xl:text-[64px] text-on-surface max-w-4xl leading-[1.05]"
-              style={{ fontFamily: "var(--font-playfair-display)" }}
+              className="text-[22px] md:text-[36px] lg:text-[52px] xl:text-[64px] max-w-4xl leading-[1.05]"
+              style={{ fontFamily: "var(--font-playfair-display)", color: "#FAF3E8" }}
             >
               Woven in threads
               <br />
@@ -88,8 +97,8 @@ export default function HeritagePage() {
           </ScrollReveal>
           <ScrollReveal delay={600}>
             <p
-              className="text-[13px] md:text-[14px] lg:text-[15px] text-on-surface-variant max-w-xl mt-6 leading-[1.7]"
-              style={{ fontFamily: "var(--font-inter)" }}
+              className="text-[13px] md:text-[14px] lg:text-[15px] max-w-xl mt-6 leading-[1.7]"
+              style={{ fontFamily: "var(--font-inter)", color: "#EBD3DA" }}
             >
               For two generations, our artisans have preserved the ancient art
               of hand-weaving — creating textiles that transcend fashion to
