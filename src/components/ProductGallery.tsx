@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { ChevronLeft, ChevronRight } from "@/components/icons";
 
 interface ProductGalleryProps {
   images: string[];
@@ -107,9 +108,7 @@ export default function ProductGallery({ images, title }: ProductGalleryProps) {
               className="w-9 h-9 bg-black/60 backdrop-blur-md rounded-full flex items-center justify-center text-on-surface pointer-events-auto shadow-sm active:scale-95 transition-transform"
               aria-label="Previous image"
             >
-              <span className="material-symbols-outlined text-[18px] text-secondary">
-                chevron_left
-              </span>
+              <ChevronLeft size={18} className="text-secondary" />
             </button>
             <button
               onClick={() => {
@@ -125,9 +124,7 @@ export default function ProductGallery({ images, title }: ProductGalleryProps) {
               className="w-9 h-9 bg-black/60 backdrop-blur-md rounded-full flex items-center justify-center text-on-surface pointer-events-auto shadow-sm active:scale-95 transition-transform"
               aria-label="Next image"
             >
-              <span className="material-symbols-outlined text-[18px] text-secondary">
-                chevron_right
-              </span>
+              <ChevronRight size={18} className="text-secondary" />
             </button>
           </div>
         )}

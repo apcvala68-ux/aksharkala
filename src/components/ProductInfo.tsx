@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import SizeChart from "./SizeChart";
+import { RequestQuote, MailIcon } from "@/components/icons";
 
 interface ProductInfoProps {
   id: number;
@@ -104,9 +105,7 @@ export default function ProductInfo({ id, title, category, description }: Produc
           className="btn-primary text-[10px] tracking-[0.12em] py-3 px-4 flex items-center justify-center gap-2 cursor-pointer text-center w-full sm:flex-1 font-semibold"
           style={{ fontFamily: "var(--font-inter)" }}
         >
-          <span className="material-symbols-outlined text-[16px]">
-            request_quote
-          </span>
+          <RequestQuote size={16} />
           REQUEST WHOLESALE PRICING
         </Link>
         <Link
@@ -114,9 +113,7 @@ export default function ProductInfo({ id, title, category, description }: Produc
           className="btn-secondary text-[10px] tracking-[0.12em] py-3 px-4 flex items-center justify-center gap-2 cursor-pointer text-center w-full sm:flex-1 font-semibold"
           style={{ fontFamily: "var(--font-inter)" }}
         >
-          <span className="material-symbols-outlined text-[16px]">
-            mail
-          </span>
+          <MailIcon size={16} />
           INQUIRE ABOUT THIS COLLECTION
         </Link>
       </div>

@@ -17,7 +17,20 @@ const stats = [
 
 export default function Hero() {
   return (
-    <section className="hero-art relative overflow-hidden text-white">
+    <>
+      <link
+        rel="preload"
+        as="image"
+        href="/landing/hero-1600.webp"
+        media="(min-width: 768px)"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href="/landing/hero-800.webp"
+        media="(max-width: 767px)"
+      />
+      <section className="hero-art relative overflow-hidden text-white">
       <div className="max-w-[1280px] mx-auto px-5 py-10 sm:px-8 md:px-10 md:pt-[72px] md:pb-14 box-border relative">
         <div className="flex flex-wrap gap-10 md:gap-14 items-center">
           <div className="flex-[1_1_480px] min-w-0">
@@ -178,6 +191,7 @@ export default function Hero() {
           </p>
         </div>
       </div>
-    </section>
+      </section>
+    </>
   );
 }

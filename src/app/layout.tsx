@@ -129,10 +129,6 @@ export default function RootLayout({
       className={`${playfairDisplay.variable} ${montserrat.variable} ${inter.variable} ${anton.variable} ${cormorant.variable} ${notoTamil.variable} ${notoTelugu.variable} ${notoKannada.variable} ${notoMalayalam.variable}`}
     >
       <head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-          rel="stylesheet"
-        />
         <script
           dangerouslySetInnerHTML={{
             __html: `

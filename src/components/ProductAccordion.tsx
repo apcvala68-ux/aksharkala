@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ExpandMore } from "@/components/icons";
 
 interface ProductAccordionProps {
   description: string;
@@ -78,13 +79,12 @@ export default function ProductAccordion({
             style={{ fontFamily: "var(--font-inter)" }}
           >
             {section.label}
-            <span
-              className={`material-symbols-outlined text-secondary transition-transform duration-300 ${
+            <ExpandMore
+              size={20}
+              className={`text-secondary transition-transform duration-300 ${
                 openAccordion === section.id ? "rotate-180" : ""
               }`}
-            >
-              expand_more
-            </span>
+            />
           </button>
           {openAccordion === section.id && section.content}
         </div>

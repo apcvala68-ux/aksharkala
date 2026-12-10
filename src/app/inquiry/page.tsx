@@ -4,6 +4,7 @@ import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 import Link from "next/link";
+import { CheckIcon } from "@/components/icons";
 
 interface ProductOption {
   id: number;
@@ -87,7 +88,7 @@ function InquiryForm() {
       <section className="min-h-dvh flex items-center justify-center pt-24 px-5">
         <div className="max-w-lg w-full text-center space-y-6">
           <div className="w-16 h-16 rounded-full bg-secondary/20 flex items-center justify-center mx-auto">
-            <span className="material-symbols-outlined text-[32px] text-secondary">check</span>
+            <CheckIcon size={32} className="text-secondary" />
           </div>
           <h1
             className="text-[32px] text-on-surface"

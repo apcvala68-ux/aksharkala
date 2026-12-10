@@ -5,6 +5,7 @@ import Link from "next/link";
 import ProductGallery from "@/components/ProductGallery";
 import ProductInfo from "@/components/ProductInfo";
 import ProductAccordion from "@/components/ProductAccordion";
+import { ArrowForward } from "@/components/icons";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -215,9 +216,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 style={{ fontFamily: "var(--font-inter)", fontWeight: 600 }}
               >
                 VIEW ALL{" "}
-                <span className="material-symbols-outlined text-[16px]">
-                  arrow_forward
-                </span>
+                <ArrowForward size={16} />
               </Link>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
