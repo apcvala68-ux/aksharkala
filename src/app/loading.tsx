@@ -3,13 +3,13 @@ export default function Loading() {
     <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4">
       <div
         className="w-8 h-8 border-2 rounded-full animate-spin"
-        style={{ borderColor: "#534344", borderTopColor: "#C6A972" }}
+        style={{ borderColor: "#E4D3BA", borderTopColor: "#B8862B" }}
       />
       <p
         className="text-[13px] tracking-[0.1em]"
-        style={{ fontFamily: "var(--font-inter)", color: "#d9c1c2" }}
+        style={{ fontFamily: "var(--font-inter)", color: "#5A464B" }}
       >
-        Loading...
+        Loading…
       </p>
     </div>
   );

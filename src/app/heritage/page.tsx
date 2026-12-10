@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useCallback, useEffect } from "react";
+import { useState, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import ScrollReveal from "@/components/ScrollReveal";
@@ -26,6 +26,8 @@ export default function HeritagePage() {
 
   return (
     <main>
+      <link rel="preconnect" href="https://www.youtube.com" />
+      <link rel="preconnect" href="https://i.ytimg.com" />
       {/* SECTION 1: HERO */}
       <section
         ref={heroRef}
@@ -226,8 +228,9 @@ export default function HeritagePage() {
           </div>
           <div className="relative w-full aspect-video gold-border overflow-hidden">
             <iframe
-              src="https://www.youtube.com/embed/UUthE98fmlY?autoplay=1&mute=1&controls=0&rel=0&loop=1&playlist=UUthE98fmlY"
+              src="https://www.youtube.com/embed/UUthE98fmlY?mute=1&controls=1&rel=0&playsinline=1"
               title="The Making of a Masterpiece"
+              loading="lazy"
               allow="autoplay; encrypted-media"
               className="absolute inset-0 w-full h-full"
               style={{ border: 0 }}

@@ -21,6 +21,8 @@ export default function Header() {
     if (href === "/") return pathname === "/";
     if (label === "Collections") return pathname.startsWith("/collections");
     if (label === "Heritage") return pathname.startsWith("/heritage");
+    // Category shortcuts share /collections with the main link — never double-highlight.
+    if (label === "Sarees" || label === "Indo-Western") return false;
     return pathname === href;
   };
 

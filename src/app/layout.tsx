@@ -19,6 +19,7 @@ const playfairDisplay = Playfair_Display({
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   display: "swap",
+  preload: false,
   variable: "--font-playfair-display",
 });
 
@@ -27,6 +28,7 @@ const montserrat = Montserrat({
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   display: "swap",
+  preload: false,
   variable: "--font-montserrat",
 });
 
@@ -50,6 +52,7 @@ const cormorant = Cormorant_Garamond({
   weight: ["500"],
   style: ["italic"],
   display: "swap",
+  preload: false,
   variable: "--font-cormorant",
 });
 

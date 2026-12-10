@@ -18,14 +18,11 @@ export default function CraftStrip() {
           Woven with:
         </span>
         {craftedWith.map((term, i) => (
-          <span key={term} className="flex items-center gap-x-6 gap-y-3.5">
-            <span
-              className="text-[13px] md:text-[14px] font-semibold"
-              style={{ color: "#2A1A1F" }}
-            >
-              {term}
-            </span>
-            {i < craftedWith.length - 1 && (
+          <span
+            key={term}
+            className="inline-flex items-center gap-x-3 whitespace-nowrap"
+          >
+            {i > 0 && (
               <span
                 aria-hidden="true"
                 className="shrink-0"
@@ -37,6 +34,12 @@ export default function CraftStrip() {
                 }}
               />
             )}
+            <span
+              className="text-[13px] md:text-[14px] font-semibold"
+              style={{ color: "#2A1A1F" }}
+            >
+              {term}
+            </span>
           </span>
         ))}
       </div>
