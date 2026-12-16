@@ -1,12 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb, COL, toDto } from "@/lib/db";
+import { fallbackCollection } from "@/lib/fallback";
 
 export async function GET(
   _request: NextRequest,
   { params }: { params: Promise<{ slug: string }> }
 ) {
+  const { slug } = await params;
+
   try {
-    const { slug } = await params;
     const db = await getDb();
 
     const collection = await db
@@ -41,7 +43,11 @@ export async function GET(
 
     return NextResponse.json({ collection: toDto(collection), products });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Database error";
-    return NextResponse.json({ error: message }, { status: 500 });
+    console.error("collection GET: database unavailable, using snapshot", err);
+    const snapshot = fallbackCollection(slug);
+    if (!snapshot) {
+      return NextResponse.json({ error: "Collection not found" }, { status: 404 });
+    }
+    return NextResponse.json(snapshot);
   }
 }

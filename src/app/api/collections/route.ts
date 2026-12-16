@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getDb, COL, toDto } from "@/lib/db";
+import { fallbackCollections } from "@/lib/fallback";
 
 export async function GET() {
   try {
@@ -27,7 +28,7 @@ export async function GET() {
       })),
     });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Database error";
-    return NextResponse.json({ error: message }, { status: 500 });
+    console.error("collections GET: database unavailable, using snapshot", err);
+    return NextResponse.json({ collections: fallbackCollections() });
   }
 }

@@ -1,0 +1,141 @@
+[
+  {
+    "id": 1,
+    "section_key": "hero",
+    "name": "Hero Section",
+    "content": {
+      "media": [
+        {
+          "url": "https://cdn.pixabay.com/video/2025/03/17/265356_large.mp4",
+          "type": "video",
+          "poster": "https://lh3.googleusercontent.com/aida-public/AB6AXuABKOT7_VxtfeA10zCH31yrs3VRVjrhfVuscPNrBmAGs9eY-muoRUqWFU-DAY3Zpkvv-Js00HKolwcaZ51-KK--gxUUN9quq64MU0dYmoBJX2NZujd72a3u58AIQP5uyl_wm7AhZfUKCv68xC92MijB7WxeXIETa92jQJOMV1KHDEnue8k4kpX4qtELEJboeJBekY9sXylHBkHp_IJ-eXixE7e68PCX2znXD0Wr8LEto_j8feZVqH3HASzitGfc9pRX9oBerWRYAX4"
+        }
+      ],
+      "buttons": [
+        {
+          "link": "/inquiry",
+          "text": "Request Catalog"
+        },
+        {
+          "link": "/heritage",
+          "text": "Our Heritage"
+        }
+      ],
+      "tagline": "Est. 2024 — A Years of Legacy",
+      "headline": "Weaving the Pedigree of Indian Royalty",
+      "subtitle": "Woven on century-old looms using archive blueprints, our silks carry the weight of history and the touch of human hands. Crafted for those who value true rarity.",
+      "headlineHighlight": "Indian Royalty"
+    },
+    "is_active": true,
+    "sort_order": 1,
+    "updated_at": "2026-07-14T03:45:45.439+00:00"
+  },
+  {
+    "id": 2,
+    "section_key": "journey",
+    "name": "Journey Story",
+    "content": {
+      "body": "For a years, Aksharkala has been the silent custodian of India’s weaving heritage. Every drape tells a story of ancestral looms, where pure silk meets the soul of the artisan, crafted painstakingly to perfection.",
+      "link": {
+        "url": "/heritage",
+        "text": "Our History"
+      },
+      "badge": {
+        "text": "Years of Legacy",
+        "number": ""
+      },
+      "image": "https://res.cloudinary.com/dgo5nqwxy/image/upload/v1784001569/aksharkala/sections/journey/bij457gli9so1culmvf2.jpg",
+      "tagline": "Est. 2024",
+      "headline": "Legacy of Threads"
+    },
+    "is_active": true,
+    "sort_order": 2,
+    "updated_at": "2026-07-14T04:02:11.275+00:00"
+  },
+  {
+    "id": 3,
+    "section_key": "craft",
+    "name": "Featured Collections",
+    "content": {
+      "cards": [
+        {
+          "link": "/collections",
+          "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuBxLnC0jMc1xhqfA4gwdKmj4Pmdvp_oTy0ptNLye23_npmctrWn1UU57ABaSRgGIO6q-vEUg41zViWzc54o-dfz1--3WrLob2IuHWGWATgi2rmWFY0a5n_GKIudxvMeqSwtVjQeZ4sX2dNGzUxTzduaWihQtpiCIYmNr5TqwIZieM-fiN06ahpAy4mwmN7T0xxpPUy93vSGeqVQawGAyM3oug_dGIB2gJXnVsE0k4NEYeM209ymukYoI0bnxVKASBGBnkkoKmzF2Pww",
+          "title": "Lehengas",
+          "tagline": "Imperial Splendor",
+          "description": "Woven gold zardozi on pure handloom mulberry silk, representing a century of Royal Indian drape."
+        },
+        {
+          "link": "/collections",
+          "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuD68p1JbyTDEEuS9VLDw5DlxK0zyjjRlxr_pgFP1_1DM7vnt4DdCM5es9gFto52nUkBK2rES51QwhuoRcdI8GQX1rotwSIbUfFXyj5BVN75POTJg7LSq7T_66469Tz_ugX0ClYrXsBIVKUltk-IqDdHPnBgOO4Pc7C7YP4LjtNNDXOCTYuTm5k9sIRTeQcTw6U9nz99L0G_JW2b3Ld1KlgxzgtRYlxgmkTJdqOX0M_eyLXZ0T2pCuPmpBETcDIL5HsKleoL7vtApgvh",
+          "title": "Indo-Western",
+          "tagline": "Contemporary Silhouette",
+          "description": "Modern luxury cuts meets traditional Indian weave structures. Designed for the global runway."
+        },
+        {
+          "link": "/collections",
+          "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuDcL77guvoyUb54i1ub-4lYTv1OuzOpOGbPBPNUZBWjAeLPnoYM-4J7yrrf9xK_2z1Fd2ABI6ghhayzjDthhg7-8FV0jnRhcpA_xggO2u_AcsBPUWp_eFAPbEBDIRd9fHmtKLXT_I60dIgR5Pn0NxRgiMs1-eBjVXxBz5ZQC4B6PSzC22c2Yg4BFIvd1wppWtl9JOhYAl3zCuVopBO_-dNzkrwQbswjQKQCS0vE35e2BNZfMrpzzIDQRXvaVVepjhBNHzzziFJAMlPH",
+          "title": "Heritage",
+          "tagline": "Ancestral Treasures",
+          "description": "Exquisite designs meticulously preserved from archive blueprints and woven on century-old looms."
+        }
+      ],
+      "tagline": "Curated Excellence",
+      "headline": "The Collections"
+    },
+    "is_active": true,
+    "sort_order": 3,
+    "updated_at": "2026-07-14T03:42:48.538+00:00"
+  },
+  {
+    "id": 4,
+    "section_key": "promise",
+    "name": "Trust Signals",
+    "content": {
+      "cards": [
+        {
+          "icon": "diamond",
+          "title": "100% Pure Silk",
+          "description": "Sourced from local organic farms, spun into luxury mulberry threads that offer unmatched natural luster, strength, and exquisite drape."
+        },
+        {
+          "icon": "feather",
+          "title": "Hand Embroidered",
+          "description": "Intricate zardozi and fine kantha patterns created over weeks of painstaking craftsmanship by master artisans, rendering every piece unique."
+        },
+        {
+          "icon": "heart",
+          "title": "Ethical Sourcing",
+          "description": "Committed to transparent supply chains, sustainable materials, and fair wages that support local communities and protect weaving heritage."
+        }
+      ],
+      "headline": "The Art of the Hand-Woven",
+      "subtitle": "Each Aksharkala piece undergoes a rigorous 300-hour weaving process. Our master artisans use ancestral techniques passed down through five generations to ensure every thread is a testament to perfection."
+    },
+    "is_active": true,
+    "sort_order": 4,
+    "updated_at": "2026-07-13T09:00:19.240225+00:00"
+  },
+  {
+    "id": 5,
+    "section_key": "cta",
+    "name": "Call to Action",
+    "content": {
+      "buttons": [
+        {
+          "link": "/collections",
+          "text": "Explore Collections"
+        },
+        {
+          "link": "/inquiry",
+          "text": "Request Wholesale Catalog"
+        }
+      ],
+      "headline": "Begin Your Journey",
+      "subtitle": "Discover our curated collections — each piece a testament to the enduring beauty of handcraft."
+    },
+    "is_active": true,
+    "sort_order": 5,
+    "updated_at": "2026-07-13T09:00:19.240225+00:00"
+  }
+]

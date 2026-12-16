@@ -1,0 +1,32 @@
+[
+  {
+    "id": 2,
+    "name": "Heritage Weaves",
+    "slug": "heritage-weaves",
+    "description": "Timeless handloom traditions from Varanasi, Kanchipuram, and Paithani. Each piece tells a story.",
+    "cover_image": "https://res.cloudinary.com/dgo5nqwxy/image/upload/v1781418400/aksharkala/collections/xrwkguf5oolruavoynnb.jpg",
+    "sort_order": 2,
+    "is_active": true,
+    "created_at": "2026-06-12T12:17:38.498463+00:00"
+  },
+  {
+    "id": 3,
+    "name": "Contemporary Fusion",
+    "slug": "contemporary-fusion",
+    "description": "Indo-Western silhouettes for the global luxury market. Innovation meets tradition.",
+    "cover_image": "https://lh3.googleusercontent.com/aida-public/AB6AXuDqk7pcgq7TcCMv6gKAvf1wNXfWcBSohAR6jS3ltlbM3GeL5vVSOxbOTx_1OujRkoNGqGU2Ks_WE1YaScDn2-EfBEEPsNzA5iHZPaZD8h1RBZD7X-ROJ5HF2pZYWsjHmBQeirbBseaWh7-305VL2xLS5bq16vRN82HF74P_FqtPShW-NzOqf7LokYzzsRvVRjLXZ8fRgcGDEZ7pSQRkeix_z3flSY6nZKKLYCBjgnLCgMA5LD_sMZSEsErIre0JW3x0VLE8ZsyPFz_Q",
+    "sort_order": 3,
+    "is_active": true,
+    "created_at": "2026-06-12T12:17:38.498463+00:00"
+  },
+  {
+    "id": 4,
+    "name": "Vintage Revival",
+    "slug": "vintage-revival",
+    "description": "Antique-finish silks and retro patina sarees. Nostalgia woven in every thread.",
+    "cover_image": "https://lh3.googleusercontent.com/aida-public/AB6AXuAUkEikZ3xu-DFoTVTynqU_qXS89vSBkBVpYzVbh1K-sTZWeArHnVpKh-pjHNY-DlFe3xgVQVcaiPN-SCACY99-iq3JZoht-Eq8bB2h-I-LqkwWbvqhrQavyGXIPJOHs4g7GJuPt5pAdn-pr3Hya4n47s_aB50zRKNAz5me7etA0-TVwwAh0o48WcvGO5FEyyK4CF4VlOE464w3PLY7q3tMo54xXNPLHvid492ZBxLTd7q7LaVCjR79S1U0rqc5-xtc_ErdxMlwyli1",
+    "sort_order": 4,
+    "is_active": true,
+    "created_at": "2026-06-12T12:17:38.498463+00:00"
+  }
+]

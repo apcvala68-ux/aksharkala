@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getDb, COL } from "@/lib/db";
+import { fallbackProductList } from "@/lib/fallback";
 
 /** Lightweight public product list (id + title) used by inquiry dropdowns. */
 export async function GET() {
@@ -16,7 +17,7 @@ export async function GET() {
       products: docs.map((d) => ({ id: d._id, title: d.title })),
     });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Database error";
-    return NextResponse.json({ error: message }, { status: 500 });
+    console.error("products GET: database unavailable, using snapshot", err);
+    return NextResponse.json({ products: fallbackProductList() });
   }
 }

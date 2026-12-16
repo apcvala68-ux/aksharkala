@@ -128,6 +128,10 @@ async function seedAdmin(db) {
 const ASSETS = ["/landing/hero-1600.webp", "/landing/silk-zari.webp", "/landing/dyes.webp", "/landing/tools.webp"];
 
 async function seedCatalogue(db) {
+  if (process.env.SEED_DEMO === "0") {
+    log("demo catalogue skipped");
+    return;
+  }
   const now = new Date();
 
   if ((await db.collection(C.categories).countDocuments()) === 0) {

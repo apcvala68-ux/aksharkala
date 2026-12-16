@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getDb, COL } from "@/lib/db";
+import { fallbackSections } from "@/lib/fallback";
 
 export async function GET() {
   try {
@@ -17,7 +18,7 @@ export async function GET() {
     });
     return NextResponse.json(map);
   } catch (err) {
-    console.error("sections GET failed:", err);
-    return NextResponse.json({}, { status: 200 });
+    console.error("sections GET: database unavailable, using snapshot", err);
+    return NextResponse.json(fallbackSections(), { status: 200 });
   }
 }

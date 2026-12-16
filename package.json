@@ -9,7 +9,9 @@
     "lint": "eslint",
     "db:init": "node --env-file=.env.local scripts/init-mongodb.mjs",
     "db:migrate": "node --env-file=.env.local scripts/migrate-from-supabase.mjs",
-    "db:password": "node --env-file=.env.local scripts/set-admin-password.mjs"
+    "db:password": "node --env-file=.env.local scripts/set-admin-password.mjs",
+    "db:pull": "node --env-file=.env.local scripts/pull-supabase.mjs",
+    "db:import": "node --env-file=.env.local scripts/import-json.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

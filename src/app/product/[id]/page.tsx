@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getDb, COL, toDto } from "@/lib/db";
+import { fallbackProduct } from "@/lib/fallback";
 import Image from "next/image";
 import Link from "next/link";
 import ProductGallery from "@/components/ProductGallery";
@@ -105,20 +106,37 @@ export default async function ProductDetailPage({ params }: Props) {
   const productId = Number(id);
   if (isNaN(productId)) notFound();
 
-  const db = await getDb();
-  const productDoc = await db
-    .collection(COL.products)
-    .findOne({ _id: productId as unknown as never });
+  let product: any = null;
+  let relatedProducts: any[] = [];
 
-  if (!productDoc) notFound();
-  const product = toDto<any>(productDoc);
+  try {
+    const db = await getDb();
+    const productDoc = await db
+      .collection(COL.products)
+      .findOne({ _id: productId as unknown as never });
 
-  const relatedDocs = await db
-    .collection(COL.products)
-    .find({ _id: { $ne: productId } })
-    .limit(4)
-    .toArray();
-  const relatedProducts = relatedDocs.map((d) => toDto<any>(d));
+    if (productDoc) {
+      product = toDto<any>(productDoc);
+      const relatedDocs = await db
+        .collection(COL.products)
+        .find({ _id: { $ne: productId } })
+        .limit(4)
+        .toArray();
+      relatedProducts = relatedDocs.map((d) => toDto<any>(d));
+    }
+  } catch (err) {
+    console.error("product page: database unavailable, using snapshot", err);
+  }
+
+  if (!product) {
+    const snapshot = fallbackProduct(productId);
+    if (snapshot) {
+      product = snapshot.product;
+      relatedProducts = snapshot.related;
+    }
+  }
+
+  if (!product) notFound();
 
   const images = product.images?.length ? product.images : [];
   const specs = getSpecifications(product);
