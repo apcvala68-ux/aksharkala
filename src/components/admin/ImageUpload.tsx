@@ -98,11 +98,11 @@ export function ImageUpload({ images, onChange, folder = "aksharkala/products", 
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={uploading}
-            className="w-20 h-20 rounded-lg border-2 border-dashed flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer hover:border-[#C6A972] disabled:opacity-50"
+            className="w-20 h-20 rounded-lg border-2 border-dashed flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer hover:border-[#D4A24C] disabled:opacity-50"
             style={{ borderColor: "#534344", color: "#534344" }}
           >
             {uploading ? (
-              <div className="w-5 h-5 border-2 rounded-full animate-spin" style={{ borderColor: "#534344", borderTopColor: "#C6A972" }} />
+              <div className="w-5 h-5 border-2 rounded-full animate-spin" style={{ borderColor: "#534344", borderTopColor: "#D4A24C" }} />
             ) : (
               <>
                 <Upload size={16} />

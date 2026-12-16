@@ -174,7 +174,7 @@ export default function ProductsPage() {
           <button
             onClick={() => { setEditProduct(null); setShowForm(true); }}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-[12px] tracking-[0.1em] uppercase font-semibold transition-colors cursor-pointer"
-            style={{ fontFamily: "var(--font-inter)", background: "#C6A972", color: "#0B0B0C" }}
+            style={{ fontFamily: "var(--font-inter)", background: "#D4A24C", color: "#0B0B0C" }}
           >
             <Plus size={16} /> Add Product
           </button>
@@ -377,7 +377,7 @@ function ProductFormModal({
           <button
             type="submit"
             className="px-5 py-2.5 rounded-lg text-[13px] font-semibold transition-colors cursor-pointer"
-            style={{ fontFamily: "var(--font-inter)", background: "#C6A972", color: "#0B0B0C" }}
+            style={{ fontFamily: "var(--font-inter)", background: "#D4A24C", color: "#0B0B0C" }}
           >
             {product ? "Save Changes" : "Add Product"}
           </button>

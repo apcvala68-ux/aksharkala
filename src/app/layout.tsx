@@ -150,40 +150,6 @@ export default function RootLayout({
         <SmoothScroll>
           <SiteLayout>{children}</SiteLayout>
         </SmoothScroll>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              document.addEventListener('DOMContentLoaded', function() {
-                var observer = new IntersectionObserver(function(entries) {
-                  entries.forEach(function(entry) {
-                    if (entry.isIntersecting) {
-                      var animatedElements = entry.target.querySelectorAll('.fade-in-up');
-                      animatedElements.forEach(function(el) {
-                        el.classList.add('is-visible');
-                      });
-                    }
-                  });
-                }, { threshold: 0.1 });
-
-                document.querySelectorAll('.scroll-reveal').forEach(function(section) {
-                  observer.observe(section);
-                });
-
-                setTimeout(function() {
-                  document.querySelectorAll('.scroll-reveal').forEach(function(section) {
-                    var rect = section.getBoundingClientRect();
-                    if (rect.top < window.innerHeight) {
-                      var animatedElements = section.querySelectorAll('.fade-in-up');
-                      animatedElements.forEach(function(el) {
-                        el.classList.add('is-visible');
-                      });
-                    }
-                  });
-                }, 100);
-              });
-            `,
-          }}
-        />
       </body>
     </html>
   );

@@ -31,7 +31,7 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
         <div className="text-center">
           <div
             className="w-8 h-8 border-2 rounded-full animate-spin mx-auto mb-4"
-            style={{ borderColor: "#534344", borderTopColor: "#C6A972" }}
+            style={{ borderColor: "#534344", borderTopColor: "#D4A24C" }}
           />
           <p
             className="text-[13px]"

@@ -51,7 +51,7 @@ export default function AdminLoginPage() {
         <div className="text-center mb-10">
           <h1
             className="text-[28px] md:text-[32px] tracking-[0.08em] uppercase"
-            style={{ fontFamily: "var(--font-playfair-display)", color: "#C6A972" }}
+            style={{ fontFamily: "var(--font-anton)", color: "#D4A24C" }}
           >
             Aksharkala
           </h1>
@@ -96,7 +96,7 @@ export default function AdminLoginPage() {
                   border: "1px solid #534344",
                   color: "#e8e2d6",
                 }}
-                onFocus={(e) => (e.target.style.borderColor = "#C6A972")}
+                onFocus={(e) => (e.target.style.borderColor = "#D4A24C")}
                 onBlur={(e) => (e.target.style.borderColor = "#534344")}
                 placeholder="admin@aksharkala.com"
               />
@@ -122,7 +122,7 @@ export default function AdminLoginPage() {
                   border: "1px solid #534344",
                   color: "#e8e2d6",
                 }}
-                onFocus={(e) => (e.target.style.borderColor = "#C6A972")}
+                onFocus={(e) => (e.target.style.borderColor = "#D4A24C")}
                 onBlur={(e) => (e.target.style.borderColor = "#534344")}
                 placeholder="Enter password"
               />
@@ -135,7 +135,7 @@ export default function AdminLoginPage() {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="w-4 h-4 rounded cursor-pointer accent-[#C6A972]"
+                  className="w-4 h-4 rounded cursor-pointer accent-[#D4A24C]"
                 />
                 <span
                   className="text-[13px]"
@@ -163,7 +163,7 @@ export default function AdminLoginPage() {
               className="w-full py-3 rounded-lg text-[13px] tracking-[0.1em] uppercase font-semibold transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               style={{
                 fontFamily: "var(--font-inter)",
-                background: loading ? "#584416" : "#C6A972",
+                background: loading ? "#5E0F28" : "#D4A24C",
                 color: loading ? "#d9c1c2" : "#0B0B0C",
               }}
             >

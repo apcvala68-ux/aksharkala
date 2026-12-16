@@ -14,9 +14,9 @@ export function EmptyState({ icon: Icon, title, description, action }: EmptyStat
     <div className="flex flex-col items-center justify-center py-16 text-center">
       <div
         className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4"
-        style={{ background: "rgba(198,169,114,0.1)" }}
+        style={{ background: "rgba(212,162,76,0.1)" }}
       >
-        <Icon size={28} style={{ color: "#C6A972" }} />
+        <Icon size={28} style={{ color: "#D4A24C" }} />
       </div>
       <h3
         className="text-[16px] font-semibold mb-2"
@@ -36,7 +36,7 @@ export function EmptyState({ icon: Icon, title, description, action }: EmptyStat
           className="px-5 py-2.5 rounded-lg text-[12px] tracking-[0.1em] uppercase font-semibold transition-colors cursor-pointer"
           style={{
             fontFamily: "var(--font-inter)",
-            background: "#C6A972",
+            background: "#D4A24C",
             color: "#0B0B0C",
           }}
         >

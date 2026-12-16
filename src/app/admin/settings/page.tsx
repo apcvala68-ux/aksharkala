@@ -79,8 +79,8 @@ export default function SettingsPage() {
                 className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-[13px] font-medium transition-colors cursor-pointer text-left"
                 style={{
                   fontFamily: "var(--font-inter)",
-                  background: activeTab === tab.id ? "rgba(198,169,114,0.1)" : "transparent",
-                  color: activeTab === tab.id ? "#C6A972" : "#d9c1c2",
+                  background: activeTab === tab.id ? "rgba(212,162,76,0.1)" : "transparent",
+                  color: activeTab === tab.id ? "#D4A24C" : "#d9c1c2",
                 }}
               >
                 <tab.icon size={16} />
@@ -153,7 +153,7 @@ export default function SettingsPage() {
                 onClick={handleSaveProfile}
                 disabled={saving || !name.trim()}
                 className="px-5 py-2.5 rounded-lg text-[13px] font-semibold transition-colors cursor-pointer disabled:opacity-50"
-                style={{ fontFamily: "var(--font-inter)", background: "#C6A972", color: "#0B0B0C" }}
+                style={{ fontFamily: "var(--font-inter)", background: "#D4A24C", color: "#0B0B0C" }}
               >
                 {saving ? "Saving..." : "Save Changes"}
               </button>
@@ -169,7 +169,7 @@ export default function SettingsPage() {
               </div>
               {loadingLog ? (
                 <div className="p-8 text-center">
-                  <div className="w-6 h-6 border-2 rounded-full animate-spin mx-auto" style={{ borderColor: "#534344", borderTopColor: "#C6A972" }} />
+                  <div className="w-6 h-6 border-2 rounded-full animate-spin mx-auto" style={{ borderColor: "#534344", borderTopColor: "#D4A24C" }} />
                 </div>
               ) : activityLog.length === 0 ? (
                 <div className="p-8 text-center text-[13px]" style={{ color: "#534344" }}>
@@ -181,7 +181,7 @@ export default function SettingsPage() {
                     <div key={log.id} className="px-5 py-3 flex items-center justify-between">
                       <div>
                         <p className="text-[13px]" style={{ fontFamily: "var(--font-inter)", color: "#e8e2d6" }}>
-                          <span className="font-medium" style={{ color: "#C6A972" }}>{log.action}</span>{" "}
+                          <span className="font-medium" style={{ color: "#D4A24C" }}>{log.action}</span>{" "}
                           {log.entity_type} #{log.entity_id}
                         </p>
                         {log.details && (

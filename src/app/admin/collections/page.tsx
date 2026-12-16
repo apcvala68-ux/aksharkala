@@ -185,7 +185,7 @@ export default function CollectionsPage() {
         <button
           onClick={() => { setEditCollection(null); setShowForm(true); }}
           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-[12px] tracking-[0.1em] uppercase font-semibold transition-colors cursor-pointer"
-          style={{ fontFamily: "var(--font-inter)", background: "#C6A972", color: "#0B0B0C" }}
+          style={{ fontFamily: "var(--font-inter)", background: "#D4A24C", color: "#0B0B0C" }}
         >
           <Plus size={16} /> Add Collection
         </button>
@@ -388,7 +388,7 @@ function CollectionFormModal({
             />
             <div
               className="w-9 h-5 rounded-full relative transition-colors"
-              style={{ background: form.is_active ? "#C6A972" : "#534344" }}
+              style={{ background: form.is_active ? "#D4A24C" : "#534344" }}
             >
               <div
                 className="absolute top-0.5 w-4 h-4 rounded-full transition-transform"
@@ -462,8 +462,8 @@ function CollectionFormModal({
                         <div
                           className="w-[18px] h-[18px] border rounded flex items-center justify-center transition-all shrink-0"
                           style={{
-                            borderColor: isSelected ? "#C6A972" : "#534344",
-                            background: isSelected ? "#C6A972" : "transparent",
+                            borderColor: isSelected ? "#D4A24C" : "#534344",
+                            background: isSelected ? "#D4A24C" : "transparent",
                           }}
                         >
                           {isSelected && (
@@ -501,7 +501,7 @@ function CollectionFormModal({
           <button
             type="submit"
             className="px-5 py-2.5 rounded-lg text-[13px] font-semibold transition-colors cursor-pointer"
-            style={{ fontFamily: "var(--font-inter)", background: "#C6A972", color: "#0B0B0C" }}
+            style={{ fontFamily: "var(--font-inter)", background: "#D4A24C", color: "#0B0B0C" }}
           >
             {collection ? "Save Changes" : "Add Collection"}
           </button>

@@ -18,15 +18,14 @@ import {
   X,
   Tag,
   Layers,
-  Layout,
 } from "lucide-react";
+import Image from "next/image";
 
 const navItems = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/products", label: "Products", icon: Package },
   { href: "/admin/categories", label: "Categories", icon: Tag },
   { href: "/admin/collections", label: "Collections", icon: Layers },
-  { href: "/admin/sections", label: "Sections", icon: Layout },
   { href: "/admin/inquiries", label: "Inquiries", icon: MessageSquare },
   { href: "/admin/orders", label: "Orders", icon: ShoppingCart },
   { href: "/admin/analytics", label: "Analytics", icon: BarChart3 },
@@ -50,22 +49,23 @@ export function AdminSidebar() {
       <div className={`flex items-center ${collapsed ? "justify-center" : "px-5"} h-16 border-b`} style={{ borderColor: "#534344" }}>
         {!collapsed && (
           <Link href="/admin" className="flex items-center gap-2">
-            <span
-              className="text-[18px] tracking-[0.08em] uppercase"
-              style={{ fontFamily: "var(--font-playfair-display)", color: "#C6A972" }}
-            >
-              Aksharkala
-            </span>
+            <Image
+              src="/landing/logo-light.png"
+              alt="Aksharkala"
+              width={800}
+              height={232}
+              className="h-[30px] w-auto"
+            />
             <span
               className="text-[9px] tracking-[0.15em] uppercase px-1.5 py-0.5 rounded"
-              style={{ background: "#584416", color: "#C6A972", fontFamily: "var(--font-inter)" }}
+              style={{ background: "#5E0F28", color: "#D4A24C", fontFamily: "var(--font-inter)" }}
             >
               Admin
             </span>
           </Link>
         )}
         {collapsed && (
-          <span className="text-[16px] font-bold" style={{ color: "#C6A972" }}>A</span>
+          <span className="font-anton text-[16px]" style={{ color: "#D4A24C" }}>A</span>
         )}
       </div>
 
@@ -82,9 +82,9 @@ export function AdminSidebar() {
                 }`}
                 style={{
                   fontFamily: "var(--font-inter)",
-                  color: isActive(item.href) ? "#C6A972" : "#d9c1c2",
-                  background: isActive(item.href) ? "rgba(198,169,114,0.1)" : "transparent",
-                  borderRight: isActive(item.href) ? "3px solid #C6A972" : "3px solid transparent",
+                  color: isActive(item.href) ? "#D4A24C" : "#d9c1c2",
+                  background: isActive(item.href) ? "rgba(212,162,76,0.1)" : "transparent",
+                  borderRight: isActive(item.href) ? "3px solid #D4A24C" : "3px solid transparent",
                 }}
                 title={collapsed ? item.label : undefined}
               >
@@ -103,7 +103,7 @@ export function AdminSidebar() {
             <div className="flex items-center gap-3 min-w-0">
               <div
                 className="w-8 h-8 rounded-full flex items-center justify-center text-[12px] font-semibold shrink-0"
-                style={{ background: "#584416", color: "#C6A972" }}
+                style={{ background: "#5E0F28", color: "#D4A24C" }}
               >
                 {adminUser?.full_name?.charAt(0) || adminUser?.email?.charAt(0) || "A"}
               </div>

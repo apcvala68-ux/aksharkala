@@ -125,35 +125,26 @@ export default async function ProductDetailPage({ params }: Props) {
   const category = product.category || "Collections";
 
   return (
-    <main className="pt-20 lg:pt-24">
-      {/* Product Detail Section */}
-      <section className="max-w-[1440px] mx-auto px-5 md:px-20 pt-4 pb-12 md:py-16">
-        {/* Mobile-only Breadcrumbs (above image gallery) */}
-        <nav
-          className="flex lg:hidden text-on-surface-variant text-[10px] tracking-[0.12em] mb-6 opacity-70 flex-wrap"
-          style={{ fontFamily: "var(--font-inter)", fontWeight: 600 }}
-        >
-          <Link href="/collections" className="hover:text-secondary transition-colors">
-            COLLECTIONS
+    <main className="pb-0">
+      <section className="max-w-[1280px] mx-auto px-5 md:px-10 pt-6 md:pt-10 pb-12 md:pb-16">
+        <nav className="flex flex-wrap items-center gap-2 text-[11px] uppercase font-semibold mb-6 md:mb-8" style={{ color: "#5A464B", letterSpacing: ".12em" }}>
+          <Link href="/collections" className="transition-colors hover:text-[#5E0F28]">
+            Collections
           </Link>
-          <span className="mx-2">/</span>
-          <Link href="/collections" className="hover:text-secondary transition-colors">
-            {category.toUpperCase()}
+          <span aria-hidden>/</span>
+          <Link href="/collections" className="transition-colors hover:text-[#5E0F28]">
+            {category}
           </Link>
-          <span className="mx-2">/</span>
-          <span className="text-secondary font-semibold">
-            {product.title.toUpperCase()}
-          </span>
+          <span aria-hidden>/</span>
+          <span style={{ color: "#5E0F28" }}>{product.title}</span>
         </nav>
 
-        <div className="flex flex-col lg:flex-row gap-6 lg:gap-16 justify-between">
-          {/* Image Gallery */}
-          <div className="w-full lg:w-[45%]">
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-14 justify-between">
+          <div className="w-full lg:w-[46%]">
             <ProductGallery images={images} title={product.title} />
           </div>
 
-          {/* Product Info */}
-          <div className="w-full lg:w-[50%] flex flex-col justify-start pt-0 lg:pt-8">
+          <div className="w-full lg:w-[50%] flex flex-col justify-start lg:pt-2">
             <ProductInfo
               id={product.id}
               title={product.title}
@@ -161,25 +152,26 @@ export default async function ProductDetailPage({ params }: Props) {
               description={product.description}
             />
 
-            {/* Specifications list */}
-            <div className="mb-10 grid grid-cols-[100px_1fr] md:grid-cols-[120px_1fr] gap-y-3.5 text-[13px] border-b border-secondary/10 pb-8" style={{ fontFamily: "var(--font-inter)" }}>
-              <span className="text-on-surface/50 font-medium uppercase tracking-[0.05em]">Fabric</span>
-              <span className="text-on-surface-variant/95">{specs.fabric}</span>
+            <dl
+              className="mb-8 md:mb-10 grid grid-cols-[110px_1fr] md:grid-cols-[130px_1fr] gap-y-3.5 text-[13px] md:text-[14px] py-6"
+              style={{ borderTop: "1px solid #E4D3BA", borderBottom: "1px solid #E4D3BA" }}
+            >
+              <dt className="m-0 text-[11px] uppercase font-semibold" style={{ color: "#5A464B", letterSpacing: ".1em" }}>Fabric</dt>
+              <dd className="m-0" style={{ color: "#2A1A1F" }}>{specs.fabric}</dd>
 
-              <span className="text-on-surface/50 font-medium uppercase tracking-[0.05em]">Zari</span>
-              <span className="text-on-surface-variant/95">{specs.zari}</span>
+              <dt className="m-0 text-[11px] uppercase font-semibold" style={{ color: "#5A464B", letterSpacing: ".1em" }}>Zari</dt>
+              <dd className="m-0" style={{ color: "#2A1A1F" }}>{specs.zari}</dd>
 
-              <span className="text-on-surface/50 font-medium uppercase tracking-[0.05em]">Technique</span>
-              <span className="text-on-surface-variant/95">{specs.technique}</span>
+              <dt className="m-0 text-[11px] uppercase font-semibold" style={{ color: "#5A464B", letterSpacing: ".1em" }}>Technique</dt>
+              <dd className="m-0" style={{ color: "#2A1A1F" }}>{specs.technique}</dd>
 
-              <span className="text-on-surface/50 font-medium uppercase tracking-[0.05em]">Origin</span>
-              <span className="text-on-surface-variant/95">{specs.origin}</span>
+              <dt className="m-0 text-[11px] uppercase font-semibold" style={{ color: "#5A464B", letterSpacing: ".1em" }}>Origin</dt>
+              <dd className="m-0" style={{ color: "#2A1A1F" }}>{specs.origin}</dd>
 
-              <span className="text-on-surface/50 font-medium uppercase tracking-[0.05em]">Length</span>
-              <span className="text-on-surface-variant/95">{specs.length}</span>
-            </div>
+              <dt className="m-0 text-[11px] uppercase font-semibold" style={{ color: "#5A464B", letterSpacing: ".1em" }}>Length</dt>
+              <dd className="m-0" style={{ color: "#2A1A1F" }}>{specs.length}</dd>
+            </dl>
 
-            {/* Accordions */}
             <ProductAccordion
               description={product.description || ""}
               fabric={product.fabric || "Pure Katan Silk"}
@@ -191,45 +183,40 @@ export default async function ProductDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Related Pieces */}
       {relatedProducts && relatedProducts.length > 0 && (
-        <section className="bg-surface-container-low py-[80px] md:py-[120px]">
-          <div className="max-w-[1440px] mx-auto px-5 md:px-20">
-            <div className="flex justify-between items-end mb-12">
+        <section className="cream-butta py-16 md:py-24" style={{ borderTop: "1px solid #E4D3BA" }}>
+          <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+            <div className="flex flex-wrap justify-between items-end gap-4 mb-8 md:mb-10">
               <div>
-                <h2
-                  className="text-[28px] md:text-[32px] text-on-surface mb-2"
-                  style={{ fontFamily: "var(--font-playfair-display)" }}
-                >
-                  Related Pieces
+                <h2 className="m-0 font-anton uppercase text-[26px] md:text-[clamp(30px,3.6vw,42px)] leading-[1.08]">
+                  Related pieces
                 </h2>
-                <p
-                  className="text-[16px] text-on-surface-variant"
-                  style={{ fontFamily: "var(--font-inter)" }}
-                >
+                <p className="mt-2 mb-0 text-[14px] md:text-[15px]" style={{ color: "#5A464B" }}>
                   Explore more from this collection.
                 </p>
               </div>
               <Link
                 href="/collections"
-                className="hidden md:flex text-[12px] tracking-[0.1em] text-secondary hover:text-on-surface transition-colors items-center gap-1"
-                style={{ fontFamily: "var(--font-inter)", fontWeight: 600 }}
+                className="inline-flex items-center gap-2 text-[12px] uppercase font-semibold transition-colors hover:text-[#2A1A1F]"
+                style={{ color: "#5E0F28", letterSpacing: ".12em" }}
               >
-                VIEW ALL{" "}
+                View all
                 <ArrowForward size={16} />
               </Link>
             </div>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
               {relatedProducts.map((related) => {
                 const relImages = related.images?.length ? related.images : [];
                 return (
                   <Link
                     key={related.id}
                     href={`/product/${related.id}`}
-                    className="group cursor-pointer"
+                    className="group block bg-white transition-transform duration-500 hover:-translate-y-1"
+                    style={{ border: "1px solid #E4D3BA" }}
                   >
-                    <div className="aspect-[4/5] bg-surface relative overflow-hidden mb-4 rounded-xl">
-                      {relImages.length > 0 && (
+                    <div className="relative aspect-[4/5] overflow-hidden" style={{ background: "#F2E6D4" }}>
+                      {relImages.length > 0 ? (
                         <Image
                           src={relImages[0]}
                           alt={related.title}
@@ -237,14 +224,17 @@ export default async function ProductDetailPage({ params }: Props) {
                           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 25vw"
                           className="object-cover transition-transform duration-700 group-hover:scale-105"
                         />
+                      ) : (
+                        <div className="kolam w-full h-full flex items-center justify-center">
+                          <span className="font-anton text-[28px]" style={{ color: "#E9C27A" }}>✦</span>
+                        </div>
                       )}
                     </div>
-                    <h3
-                      className="text-[14px] text-on-surface group-hover:text-secondary transition-colors"
-                      style={{ fontFamily: "var(--font-montserrat)" }}
-                    >
-                      {related.title}
-                    </h3>
+                    <div className="px-3.5 py-3">
+                      <h3 className="m-0 font-anton uppercase text-[15px] md:text-[17px] leading-tight transition-colors group-hover:text-[#B8862B]">
+                        {related.title}
+                      </h3>
+                    </div>
                   </Link>
                 );
               })}

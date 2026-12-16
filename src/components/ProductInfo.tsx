@@ -19,52 +19,65 @@ export default function ProductInfo({ id, title, category, description }: Produc
 
   return (
     <div className="w-full flex flex-col">
-      {/* Breadcrumbs */}
-      <nav
-        className="hidden lg:flex text-on-surface-variant text-[10px] tracking-[0.12em] mb-6 opacity-70 flex-wrap"
-        style={{ fontFamily: "var(--font-inter)", fontWeight: 600 }}
-      >
-        <Link href="/collections" className="hover:text-secondary transition-colors">
-          COLLECTIONS
-        </Link>
-        <span className="mx-2">/</span>
-        <Link href="/collections" className="hover:text-secondary transition-colors">
-          {category.toUpperCase()}
-        </Link>
-        <span className="mx-2">/</span>
-        <span className="text-secondary font-semibold">
-          {title.toUpperCase()}
-        </span>
-      </nav>
-
       {/* Title & Badge */}
-      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4 mb-8">
-        <h1
-          className="text-[26px] sm:text-[32px] lg:text-[36px] leading-[1.2] text-on-surface tracking-normal flex-1"
-          style={{ fontFamily: "var(--font-playfair-display)" }}
+      <div className="flex flex-col gap-3 mb-6">
+        <span
+          className="inline-flex self-start items-center text-[10px] uppercase font-semibold"
+          style={{
+            letterSpacing: ".14em",
+            color: "#5E0F28",
+            border: "1px solid #E4D3BA",
+            background: "#F2E6D4",
+            padding: "5px 10px",
+          }}
         >
+          Wholesale pricing on request
+        </span>
+        <h1 className="m-0 font-anton uppercase text-[28px] sm:text-[36px] lg:text-[clamp(32px,3.4vw,42px)] leading-[1.08]">
           {title}
         </h1>
-        <span className="inline-flex self-start items-center text-[9px] tracking-[0.12em] font-semibold text-secondary uppercase border border-secondary/25 px-2.5 py-1 rounded bg-secondary/5 shrink-0 sm:mt-2">
-          WHOLESALE PRICING ON REQUEST
+      </div>
+
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-6">
+        <button
+          onClick={() => setShowSizeChart(!showSizeChart)}
+          className="inline-flex items-center gap-2 text-[12px] uppercase font-semibold cursor-pointer underline underline-offset-4 transition-colors hover:text-[#2A1A1F]"
+          style={{ color: "#5E0F28", letterSpacing: ".1em" }}
+        >
+          Size guide
+        </button>
+        <span className="text-[12px] uppercase" style={{ color: "#5A464B", letterSpacing: ".1em" }}>
+          {category}
         </span>
       </div>
 
-      {/* Size Guide Button */}
-      <button
-        onClick={() => setShowSizeChart(!showSizeChart)}
-        className="text-[11px] tracking-[0.12em] uppercase text-secondary underline underline-offset-4 decoration-secondary/40 hover:decoration-secondary transition-colors cursor-pointer font-semibold self-start mb-4"
-        style={{ fontFamily: "var(--font-inter)" }}
-      >
-        Size Guide
-      </button>
       {showSizeChart && (
-        <div className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setShowSizeChart(false)}>
-          <div className="bg-surface border border-secondary/20 rounded-lg max-w-lg w-full max-h-[80vh] overflow-y-auto p-6" onClick={e => e.stopPropagation()}>
-            <div className="flex justify-between items-center mb-6">
-              <h3 className="text-[20px] text-on-surface" style={{ fontFamily: "var(--font-playfair-display)" }}>Size Chart</h3>
-              <button onClick={() => setShowSizeChart(false)} className="text-on-surface-variant hover:text-secondary transition-colors cursor-pointer">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12" /></svg>
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4"
+          style={{ background: "rgba(36,6,15,.6)" }}
+          onClick={() => setShowSizeChart(false)}
+        >
+          <div
+            className="bg-white max-w-lg w-full max-h-[80vh] overflow-y-auto p-5 md:p-6"
+            style={{ borderTop: "3px solid #D4A24C" }}
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Size chart"
+          >
+            <div className="flex justify-between items-center mb-5">
+              <h3 className="m-0 font-anton uppercase text-[20px]" style={{ color: "#5E0F28" }}>
+                Size chart
+              </h3>
+              <button
+                onClick={() => setShowSizeChart(false)}
+                className="cursor-pointer transition-colors hover:text-[#5E0F28]"
+                style={{ color: "#5A464B" }}
+                aria-label="Close size chart"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
               </button>
             </div>
             <SizeChart defaultTab={(category.toLowerCase().includes("lehenga") ? "lehenga" : "indo-western") as "indo-western" | "lehenga"} />
@@ -72,49 +85,43 @@ export default function ProductInfo({ id, title, category, description }: Produc
         </div>
       )}
 
-      {/* Description */}
       {description && (
-        <div
-          className="text-[14px] leading-[1.7] text-on-surface-variant/90 mb-10 max-w-none"
-          style={{ fontFamily: "var(--font-inter)" }}
-        >
-          {/* Desktop Description (Always Full) */}
-          <p className="hidden md:block">{description}</p>
-          
-          {/* Mobile Description (With Truncation Toggle) */}
+        <div className="text-[14px] md:text-[15px] leading-[1.75] mb-8" style={{ color: "#5A464B" }}>
+          <p className="hidden md:block m-0">{description}</p>
+
           <div className="block md:hidden">
-            <p className="inline">
-              {isExpanded ? description : (description.length > 120 ? `${description.slice(0, 120)}...` : description)}
+            <p className="inline m-0">
+              {isExpanded ? description : description.length > 120 ? `${description.slice(0, 120)}...` : description}
             </p>
             {description.length > 120 && (
               <button
                 onClick={() => setIsExpanded(!isExpanded)}
-                className="text-secondary font-semibold ml-2 focus:outline-none cursor-pointer underline inline text-[13px] tracking-wide"
+                className="ml-2 inline text-[13px] font-semibold uppercase underline underline-offset-4 cursor-pointer"
+                style={{ color: "#5E0F28", letterSpacing: ".06em" }}
               >
-                {isExpanded ? "READ LESS" : "READ MORE"}
+                {isExpanded ? "Read less" : "Read more"}
               </button>
             )}
           </div>
         </div>
       )}
 
-      {/* Actions - B2B Inquiry (Side by Side) */}
-      <div className="flex flex-col sm:flex-row gap-3 mb-12">
+      <div className="flex flex-col sm:flex-row gap-3 mb-10">
         <Link
           href={`/inquiry?product=${id}`}
-          className="btn-primary text-[10px] tracking-[0.12em] py-3 px-4 flex items-center justify-center gap-2 cursor-pointer text-center w-full sm:flex-1 font-semibold"
-          style={{ fontFamily: "var(--font-inter)" }}
+          className="inline-flex items-center justify-center gap-2 w-full sm:flex-1 text-[14px] font-semibold transition-colors hover:bg-[#4A0B1F]"
+          style={{ background: "#5E0F28", color: "#FFFFFF", minHeight: "52px", padding: "0 18px" }}
         >
           <RequestQuote size={16} />
-          REQUEST WHOLESALE PRICING
+          Request pricing
         </Link>
         <Link
           href={`/inquiry?product=${id}`}
-          className="btn-secondary text-[10px] tracking-[0.12em] py-3 px-4 flex items-center justify-center gap-2 cursor-pointer text-center w-full sm:flex-1 font-semibold"
-          style={{ fontFamily: "var(--font-inter)" }}
+          className="inline-flex items-center justify-center gap-2 w-full sm:flex-1 text-[14px] font-semibold transition-colors hover:bg-[#F2E6D4]"
+          style={{ border: "1px solid #5E0F28", color: "#5E0F28", minHeight: "52px", padding: "0 18px" }}
         >
           <MailIcon size={16} />
-          INQUIRE ABOUT THIS COLLECTION
+          Inquire
         </Link>
       </div>
     </div>

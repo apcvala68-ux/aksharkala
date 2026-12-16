@@ -63,7 +63,7 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="w-6 h-6 border-2 rounded-full animate-spin" style={{ borderColor: "#534344", borderTopColor: "#C6A972" }} />
+        <div className="w-6 h-6 border-2 rounded-full animate-spin" style={{ borderColor: "#534344", borderTopColor: "#D4A24C" }} />
       </div>
     );
   }
@@ -114,9 +114,9 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
                 className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-[12px] font-medium transition-colors cursor-pointer disabled:opacity-40"
                 style={{
                   fontFamily: "var(--font-inter)",
-                  background: isActive ? "rgba(198,169,114,0.15)" : isPast ? "rgba(34,197,94,0.1)" : "transparent",
-                  color: isActive ? "#C6A972" : isPast ? "#22C55E" : "#d9c1c2",
-                  border: `1px solid ${isActive ? "rgba(198,169,114,0.3)" : isPast ? "rgba(34,197,94,0.2)" : "#534344"}`,
+                  background: isActive ? "rgba(212,162,76,0.15)" : isPast ? "rgba(34,197,94,0.1)" : "transparent",
+                  color: isActive ? "#D4A24C" : isPast ? "#22C55E" : "#d9c1c2",
+                  border: `1px solid ${isActive ? "rgba(212,162,76,0.3)" : isPast ? "rgba(34,197,94,0.2)" : "#534344"}`,
                 }}
               >
                 <Icon size={14} />

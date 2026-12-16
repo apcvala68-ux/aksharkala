@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 
@@ -56,19 +55,22 @@ export default function CollectionDetailPage() {
   if (loading) {
     return (
       <>
-        <header className="max-w-[1440px] mx-auto px-5 md:px-20 pt-32 pb-8 md:pt-48 md:pb-16">
+        <header className="max-w-[1280px] mx-auto px-5 md:px-10 pt-10 md:pt-16 pb-8 md:pb-10">
           <div className="animate-pulse space-y-4 max-w-2xl">
-            <div className="h-4 w-24 rounded" style={{ background: "#222018" }} />
-            <div className="h-10 w-64 rounded" style={{ background: "#222018" }} />
-            <div className="h-4 w-96 rounded" style={{ background: "#222018" }} />
+            <div className="h-3.5 w-24" style={{ background: "#E4D3BA" }} />
+            <div className="h-10 w-64" style={{ background: "#F2E6D4" }} />
+            <div className="h-3.5 w-full max-w-md" style={{ background: "#F2E6D4" }} />
           </div>
         </header>
-        <main className="max-w-[1440px] mx-auto px-5 md:px-20 pb-[120px]">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-12">
+        <main className="max-w-[1280px] mx-auto px-5 md:px-10 pb-20 md:pb-[120px]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="animate-pulse">
-                <div className="aspect-square rounded-xl mb-4" style={{ background: "#222018" }} />
-                <div className="h-4 w-3/4 rounded" style={{ background: "#222018" }} />
+              <div key={i} className="animate-pulse bg-white" style={{ border: "1px solid #E4D3BA" }}>
+                <div className="aspect-[4/5]" style={{ background: "#F2E6D4" }} />
+                <div className="p-4 space-y-2">
+                  <div className="h-4 w-3/4" style={{ background: "#F2E6D4" }} />
+                  <div className="h-3 w-1/3" style={{ background: "#F7EFE3" }} />
+                </div>
               </div>
             ))}
           </div>
@@ -79,23 +81,25 @@ export default function CollectionDetailPage() {
 
   if (notFound || !collection) {
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4">
-        <span className="text-[48px]" style={{ color: "#534344" }}>✦</span>
-        <h1
-          className="text-[24px] font-medium"
-          style={{ fontFamily: "var(--font-playfair-display)", color: "#e8e2d6" }}
+      <div className="min-h-[60vh] flex flex-col items-center justify-center px-5 py-20 text-center">
+        <span
+          className="inline-block text-[12px] uppercase"
+          style={{ border: "1px solid #E4D3BA", padding: "6px 12px", color: "#5A464B", letterSpacing: ".18em" }}
         >
-          Collection Not Found
+          Not found
+        </span>
+        <h1 className="mt-5 mb-0 font-anton uppercase text-[28px] sm:text-[34px] leading-[1.08]">
+          Collection not found
         </h1>
-        <p className="text-[13px]" style={{ fontFamily: "var(--font-inter)", color: "#d9c1c2" }}>
+        <p className="mt-3 mb-0 max-w-[420px] text-[14px] leading-[1.7]" style={{ color: "#5A464B" }}>
           The collection you&apos;re looking for doesn&apos;t exist or has been removed.
         </p>
         <Link
           href="/collections"
-          className="mt-4 text-[11px] uppercase tracking-[0.15em] font-semibold text-secondary hover:underline"
-          style={{ fontFamily: "var(--font-inter)" }}
+          className="mt-7 inline-flex items-center justify-center font-semibold text-[15px] transition-colors hover:bg-[#4A0B1F]"
+          style={{ background: "#5E0F28", color: "#FFFFFF", minHeight: "48px", padding: "0 24px" }}
         >
-          ← Back to Collections
+          Back to collections
         </Link>
       </div>
     );
@@ -103,66 +107,49 @@ export default function CollectionDetailPage() {
 
   return (
     <>
-      {/* Hero Banner */}
-      <header className="relative w-full h-[35vh] md:h-[40vh] overflow-hidden">
-        {collection.cover_image ? (
-          <Image
-            src={collection.cover_image}
-            alt={collection.name}
-            fill
-            className="object-cover"
-            priority
-            sizes="100vw"
-          />
-        ) : (
-          <div className="w-full h-full" style={{ background: "#15130d" }} />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+      <header className="max-w-[1280px] mx-auto px-5 md:px-10 pt-8 md:pt-14 pb-8 md:pb-10">
+        <Link
+          href="/collections"
+          className="inline-flex items-center gap-2 text-[12px] uppercase font-semibold transition-colors hover:text-[#5E0F28]"
+          style={{ color: "#5A464B", letterSpacing: ".14em" }}
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M19 12H5M11 6l-6 6 6 6" />
+          </svg>
+          Collections
+        </Link>
 
-        {/* Content overlay */}
-        <div className="absolute inset-0 flex items-end">
-          <div className="max-w-[1440px] mx-auto w-full px-5 md:px-20 pb-10 md:pb-16">
-            <Link
-              href="/collections"
-              className="inline-block mb-4 text-[11px] uppercase tracking-[0.15em] font-semibold text-white/60 hover:text-white transition-colors"
-              style={{ fontFamily: "var(--font-inter)" }}
+        <h1 className="mt-5 mb-0 font-anton uppercase text-[32px] sm:text-[42px] md:text-[clamp(40px,5vw,60px)] leading-[1.06]">
+          {collection.name}
+        </h1>
+
+        <div className="mt-4 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          {collection.description && (
+            <p
+              className="m-0 text-[14px] md:text-[15px] leading-[1.7] max-w-[620px]"
+              style={{ color: "#5A464B" }}
             >
-              ← Collections
-            </Link>
-            <h1
-              className="text-[28px] sm:text-[38px] md:text-[54px] font-medium leading-[1.1] text-white mb-3"
-              style={{ fontFamily: "var(--font-playfair-display)" }}
-            >
-              {collection.name}
-            </h1>
-            {collection.description && (
-              <p
-                className="text-[13px] md:text-[15px] leading-relaxed text-white/70 max-w-xl"
-                style={{ fontFamily: "var(--font-inter)" }}
-              >
-                {collection.description}
-              </p>
-            )}
-            <span
-              className="inline-block mt-4 text-[11px] uppercase tracking-[0.15em] text-white/50 font-medium"
-              style={{ fontFamily: "var(--font-inter)" }}
-            >
-              {products.length} {products.length === 1 ? "piece" : "pieces"}
-            </span>
-          </div>
+              {collection.description}
+            </p>
+          )}
+          <span
+            className="shrink-0 text-[12px] uppercase font-semibold"
+            style={{ letterSpacing: ".14em", color: "#5E0F28" }}
+          >
+            {products.length} {products.length === 1 ? "piece" : "pieces"}
+          </span>
         </div>
       </header>
 
-      {/* Products Grid */}
-      <main className="max-w-[1440px] mx-auto px-5 md:px-20 py-12 md:py-20 pb-[120px]">
+      <main className="max-w-[1280px] mx-auto px-5 md:px-10 pb-20 md:pb-[120px]">
         {products.length === 0 ? (
           <div className="text-center py-24">
-            <p className="text-[13px] text-on-surface-variant/60" style={{ fontFamily: "var(--font-inter)" }}>
+            <p className="m-0 text-[14px]" style={{ color: "#5A464B" }}>
               No products in this collection yet.
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-12 md:gap-x-8 md:gap-y-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
             {products.map((product) => (
               <ProductCard
                 key={product.id}

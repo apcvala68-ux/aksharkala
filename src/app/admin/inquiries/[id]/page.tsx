@@ -83,7 +83,7 @@ export default function InquiryDetailPage({ params }: { params: Promise<{ id: st
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="w-6 h-6 border-2 rounded-full animate-spin" style={{ borderColor: "#534344", borderTopColor: "#C6A972" }} />
+        <div className="w-6 h-6 border-2 rounded-full animate-spin" style={{ borderColor: "#534344", borderTopColor: "#D4A24C" }} />
       </div>
     );
   }
@@ -168,7 +168,7 @@ export default function InquiryDetailPage({ params }: { params: Promise<{ id: st
               href={`/product/${inquiry.product_id}`}
               target="_blank"
               className="flex items-center gap-1 text-[12px] transition-colors cursor-pointer hover:underline"
-              style={{ fontFamily: "var(--font-inter)", color: "#C6A972" }}
+              style={{ fontFamily: "var(--font-inter)", color: "#D4A24C" }}
             >
               View <ExternalLink size={12} />
             </Link>
@@ -218,9 +218,9 @@ export default function InquiryDetailPage({ params }: { params: Promise<{ id: st
                 className="px-4 py-2 rounded-lg text-[12px] font-medium transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                 style={{
                   fontFamily: "var(--font-inter)",
-                  background: inquiry.status === s ? "rgba(198,169,114,0.15)" : "transparent",
-                  color: inquiry.status === s ? "#C6A972" : "#d9c1c2",
-                  border: `1px solid ${inquiry.status === s ? "rgba(198,169,114,0.3)" : "#534344"}`,
+                  background: inquiry.status === s ? "rgba(212,162,76,0.15)" : "transparent",
+                  color: inquiry.status === s ? "#D4A24C" : "#d9c1c2",
+                  border: `1px solid ${inquiry.status === s ? "rgba(212,162,76,0.3)" : "#534344"}`,
                 }}
               >
                 {s.charAt(0).toUpperCase() + s.slice(1)}
@@ -235,7 +235,7 @@ export default function InquiryDetailPage({ params }: { params: Promise<{ id: st
         <a
           href={`mailto:${inquiry.email}?subject=Re: Inquiry #${inquiry.id} - Aksharkala`}
           className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-[13px] font-medium transition-colors cursor-pointer"
-          style={{ fontFamily: "var(--font-inter)", background: "#C6A972", color: "#0B0B0C" }}
+          style={{ fontFamily: "var(--font-inter)", background: "#D4A24C", color: "#0B0B0C" }}
         >
           <Mail size={16} /> Reply via Email
         </a>

@@ -14,37 +14,32 @@ export default function ErrorBoundary({
   }, [error]);
 
   return (
-    <div className="min-h-[60vh] flex flex-col items-center justify-center gap-6 px-5">
-      <div
-        className="w-16 h-16 rounded-full flex items-center justify-center"
-        style={{ background: "rgba(239,68,68,0.1)" }}
+    <div className="min-h-[62vh] flex flex-col items-center justify-center px-5 py-20 text-center">
+      <span
+        className="inline-block text-[12px]"
+        style={{ border: "1px solid #E4D3BA", padding: "6px 12px", color: "#5A464B" }}
       >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EF4444" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="12" r="10" />
-          <line x1="12" y1="8" x2="12" y2="12" />
-          <line x1="12" y1="16" x2="12.01" y2="16" />
-        </svg>
-      </div>
-      <div className="text-center">
-        <h2
-          className="text-[20px] md:text-[24px] font-medium mb-2"
-          style={{ fontFamily: "var(--font-playfair-display)", color: "#e8e2d6" }}
-        >
-          Something went wrong
-        </h2>
-        <p
-          className="text-[13px] max-w-md"
-          style={{ fontFamily: "var(--font-inter)", color: "#d9c1c2" }}
-        >
-          An unexpected error occurred. Please try again.
-        </p>
-      </div>
+        Something went wrong
+      </span>
+
+      <h2 className="mt-5 mb-0 font-anton uppercase text-[28px] sm:text-[34px] md:text-[42px] leading-[1.08]">
+        A thread came loose
+      </h2>
+
+      <p className="mt-3 mb-0 max-w-[420px] text-[14px] leading-[1.7]" style={{ color: "#5A464B" }}>
+        An unexpected error occurred while loading this page. Please try again.
+      </p>
+
       <button
         onClick={reset}
-        className="px-6 py-3 rounded-full text-[11px] uppercase tracking-[0.15em] font-semibold transition-colors cursor-pointer"
-        style={{ fontFamily: "var(--font-inter)", background: "#C6A972", color: "#0B0B0C" }}
+        className="mt-8 inline-flex items-center justify-center gap-2 cursor-pointer font-semibold text-[15px] transition-colors hover:bg-[#4A0B1F]"
+        style={{ background: "#5E0F28", color: "#FFFFFF", minHeight: "48px", padding: "0 24px" }}
       >
-        Try Again
+        Try again
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E9C27A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+          <path d="M21 3v6h-6" />
+        </svg>
       </button>
     </div>
   );

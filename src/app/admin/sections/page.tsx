@@ -46,7 +46,7 @@ export default function SectionsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="w-8 h-8 border-2 rounded-full animate-spin" style={{ borderColor: "#534344", borderTopColor: "#C6A972" }} />
+        <div className="w-8 h-8 border-2 rounded-full animate-spin" style={{ borderColor: "#534344", borderTopColor: "#D4A24C" }} />
       </div>
     );
   }
@@ -55,7 +55,7 @@ export default function SectionsPage() {
     <div>
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-[24px] font-bold" style={{ fontFamily: "var(--font-playfair-display)", color: "#e8e2d6" }}>
+          <h1 className="text-[24px] font-bold" style={{ fontFamily: "var(--font-anton)", color: "#e8e2d6" }}>
             Sections
           </h1>
           <p className="text-[13px] mt-1" style={{ color: "#d9c1c2", fontFamily: "var(--font-inter)" }}>
@@ -93,7 +93,7 @@ export default function SectionsPage() {
                   onClick={() => toggleActive(section)}
                   className="relative inline-flex h-6 w-11 items-center rounded-full transition-colors cursor-pointer"
                   style={{
-                    background: section.is_active ? "#C6A972" : "#534344",
+                    background: section.is_active ? "#D4A24C" : "#534344",
                   }}
                   aria-label={`Toggle ${section.name}`}
                 >
@@ -107,8 +107,8 @@ export default function SectionsPage() {
                 href={`/admin/sections/${section.id}`}
                 className="px-4 py-2 text-[12px] font-semibold tracking-[0.05em] uppercase rounded-lg transition-colors cursor-pointer"
                 style={{
-                  background: "rgba(198,169,114,0.15)",
-                  color: "#C6A972",
+                  background: "rgba(212,162,76,0.15)",
+                  color: "#D4A24C",
                   fontFamily: "var(--font-inter)",
                 }}
               >

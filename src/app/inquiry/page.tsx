@@ -11,6 +11,11 @@ interface ProductOption {
   title: string;
 }
 
+const fieldClass =
+  "w-full border border-[#E4D3BA] bg-white px-4 py-[13px] text-[15px] text-[#2A1A1F] placeholder:text-[#A79A9C] focus:outline-none focus:border-[#B8862B] transition-colors";
+
+const labelClass = "block text-[11px] font-semibold uppercase mb-2";
+
 function InquiryForm() {
   const searchParams = useSearchParams();
   const supabase = createClient();
@@ -85,29 +90,26 @@ function InquiryForm() {
 
   if (status === "success") {
     return (
-      <section className="min-h-dvh flex items-center justify-center pt-24 px-5">
-        <div className="max-w-lg w-full text-center space-y-6">
-          <div className="w-16 h-16 rounded-full bg-secondary/20 flex items-center justify-center mx-auto">
-            <CheckIcon size={32} className="text-secondary" />
+      <section className="max-w-[1280px] mx-auto px-5 md:px-10 py-24 md:py-32 flex items-center justify-center">
+        <div className="max-w-[520px] w-full text-center">
+          <div
+            className="w-16 h-16 flex items-center justify-center mx-auto"
+            style={{ background: "#F2E6D4", border: "1px solid #E4D3BA" }}
+          >
+            <CheckIcon size={30} className="text-[#5E0F28]" />
           </div>
-          <h1
-            className="text-[32px] text-on-surface"
-            style={{ fontFamily: "var(--font-playfair-display)" }}
-          >
-            Inquiry Sent
+          <h1 className="mt-6 mb-0 font-anton uppercase text-[30px] md:text-[40px] leading-[1.08]">
+            Inquiry sent
           </h1>
-          <p
-            className="text-[16px] text-on-surface-variant"
-            style={{ fontFamily: "var(--font-inter)" }}
-          >
-            Thank you for your interest. Our team will review your inquiry and get back to you within 24-48 hours.
+          <p className="mt-3 mb-0 text-[15px] leading-[1.7]" style={{ color: "#5A464B" }}>
+            Thank you for your interest. Our team will review your inquiry and get back to you within 24–48 hours.
           </p>
           <Link
             href="/"
-            className="btn-primary inline-block text-[12px] tracking-[0.1em] py-4 px-10 cursor-pointer"
-            style={{ fontFamily: "var(--font-inter)", fontWeight: 600 }}
+            className="mt-8 inline-flex items-center justify-center font-semibold text-[15px] transition-colors hover:bg-[#4A0B1F]"
+            style={{ background: "#5E0F28", color: "#FFFFFF", minHeight: "48px", padding: "0 24px" }}
           >
-            BACK TO HOME
+            Back to home
           </Link>
         </div>
       </section>
@@ -115,41 +117,68 @@ function InquiryForm() {
   }
 
   return (
-    <section className="min-h-dvh pt-28 md:pt-36 pb-20 px-5 md:px-20">
-      <div className="max-w-2xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <h1
-            className="text-[36px] md:text-[48px] text-on-surface mb-4"
-            style={{ fontFamily: "var(--font-playfair-display)" }}
+    <section className="max-w-[1280px] mx-auto px-5 md:px-10 pt-10 md:pt-16 pb-20 md:pb-28">
+      <div className="grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-16 items-start">
+        {/* Intro */}
+        <div className="lg:sticky lg:top-32">
+          <span
+            className="inline-block text-[12px]"
+            style={{ border: "1px solid #E4D3BA", padding: "6px 12px", color: "#5A464B" }}
           >
-            Wholesale Inquiry
+            Wholesale
+          </span>
+          <h1 className="mt-5 mb-0 font-anton uppercase text-[32px] sm:text-[42px] md:text-[clamp(38px,4.4vw,54px)] leading-[1.06]">
+            Begin a conversation
           </h1>
-          <p
-            className="text-[16px] text-on-surface-variant max-w-lg mx-auto"
-            style={{ fontFamily: "var(--font-inter)" }}
-          >
+          <p className="mt-4 mb-0 text-[14px] md:text-[15px] leading-[1.75] max-w-[440px]" style={{ color: "#5A464B" }}>
             Submit your details and our B2B team will reach out with pricing, MOQ information, and catalog access.
           </p>
+
+          <div className="mt-8 pt-6 space-y-4" style={{ borderTop: "1px solid #E4D3BA" }}>
+            <div>
+              <span className="block text-[11px] font-semibold uppercase" style={{ color: "#5A464B", letterSpacing: ".12em" }}>
+                Email
+              </span>
+              <a href="mailto:info@aksharkala.com" className="mt-1 inline-block text-[15px] link-soft" style={{ color: "#5E0F28" }}>
+                info@aksharkala.com
+              </a>
+            </div>
+            <div>
+              <span className="block text-[11px] font-semibold uppercase" style={{ color: "#5A464B", letterSpacing: ".12em" }}>
+                WhatsApp
+              </span>
+              <a href="https://wa.me/919265854905" className="mt-1 inline-block text-[15px] link-soft" style={{ color: "#5E0F28" }}>
+                +91 92658 54905
+              </a>
+            </div>
+            <div>
+              <span className="block text-[11px] font-semibold uppercase" style={{ color: "#5A464B", letterSpacing: ".12em" }}>
+                Studio
+              </span>
+              <p className="mt-1 mb-0 text-[15px] leading-[1.6]" style={{ color: "#5E0F28" }}>
+                V-1132 Surat Textile Market, Ring Road, Surat 395002
+              </p>
+            </div>
+          </div>
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-          {/* Product Selection */}
+        <form
+          onSubmit={handleSubmit}
+          className="bg-white p-5 sm:p-7 md:p-8 space-y-5"
+          style={{ border: "1px solid #E4D3BA", borderTop: "3px solid #D4A24C" }}
+          noValidate
+        >
           <div>
-            <label
-              className="block text-[14px] text-on-surface mb-2 font-medium"
-              style={{ fontFamily: "var(--font-inter)" }}
-            >
-              Interested Product <span className="text-secondary">(optional)</span>
+            <label className={labelClass} style={{ color: "#5A464B", letterSpacing: ".1em" }}>
+              Interested product <span style={{ color: "#B8862B", fontWeight: 400 }}>(optional)</span>
             </label>
             <select
               value={selectedProduct}
               onChange={(e) => setSelectedProduct(e.target.value)}
-              className="w-full bg-surface border border-secondary/20 text-on-surface px-4 py-3 text-[16px] focus:outline-none focus:border-secondary transition-colors appearance-none cursor-pointer"
-              style={{ fontFamily: "var(--font-inter)" }}
+              className={fieldClass}
             >
-              <option value="">All Products / General Inquiry</option>
+              <option value="">All products / General inquiry</option>
               {products.map((p) => (
                 <option key={p.id} value={p.id}>
                   {p.title}
@@ -158,125 +187,97 @@ function InquiryForm() {
             </select>
           </div>
 
-          {/* Company Name */}
-          <div>
-            <label
-              className="block text-[14px] text-on-surface mb-2 font-medium"
-              style={{ fontFamily: "var(--font-inter)" }}
-            >
-              Company Name <span className="text-red-400">*</span>
-            </label>
-            <input
-              type="text"
-              value={companyName}
-              onChange={(e) => setCompanyName(e.target.value)}
-              required
-              placeholder="e.g. Luxury Boutique Ltd."
-              className="w-full bg-surface border border-secondary/20 text-on-surface px-4 py-3 text-[16px] placeholder-on-surface-variant/40 focus:outline-none focus:border-secondary transition-colors"
-              style={{ fontFamily: "var(--font-inter)" }}
-            />
+          <div className="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label className={labelClass} style={{ color: "#5A464B", letterSpacing: ".1em" }}>
+                Company name <span style={{ color: "#5E0F28" }}>*</span>
+              </label>
+              <input
+                type="text"
+                value={companyName}
+                onChange={(e) => setCompanyName(e.target.value)}
+                required
+                placeholder="Luxury Boutique Ltd."
+                className={fieldClass}
+              />
+            </div>
+            <div>
+              <label className={labelClass} style={{ color: "#5A464B", letterSpacing: ".1em" }}>
+                Contact name <span style={{ color: "#5E0F28" }}>*</span>
+              </label>
+              <input
+                type="text"
+                value={contactName}
+                onChange={(e) => setContactName(e.target.value)}
+                required
+                placeholder="Your full name"
+                className={fieldClass}
+              />
+            </div>
           </div>
 
-          {/* Contact Name */}
-          <div>
-            <label
-              className="block text-[14px] text-on-surface mb-2 font-medium"
-              style={{ fontFamily: "var(--font-inter)" }}
-            >
-              Contact Name <span className="text-red-400">*</span>
-            </label>
-            <input
-              type="text"
-              value={contactName}
-              onChange={(e) => setContactName(e.target.value)}
-              required
-              placeholder="Your full name"
-              className="w-full bg-surface border border-secondary/20 text-on-surface px-4 py-3 text-[16px] placeholder-on-surface-variant/40 focus:outline-none focus:border-secondary transition-colors"
-              style={{ fontFamily: "var(--font-inter)" }}
-            />
+          <div className="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label className={labelClass} style={{ color: "#5A464B", letterSpacing: ".1em" }}>
+                Email <span style={{ color: "#5E0F28" }}>*</span>
+              </label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                placeholder="you@company.com"
+                className={fieldClass}
+              />
+            </div>
+            <div>
+              <label className={labelClass} style={{ color: "#5A464B", letterSpacing: ".1em" }}>
+                Phone <span style={{ color: "#B8862B", fontWeight: 400 }}>(optional)</span>
+              </label>
+              <input
+                type="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="+91 00000 00000"
+                className={fieldClass}
+              />
+            </div>
           </div>
 
-          {/* Email */}
           <div>
-            <label
-              className="block text-[14px] text-on-surface mb-2 font-medium"
-              style={{ fontFamily: "var(--font-inter)" }}
-            >
-              Email Address <span className="text-red-400">*</span>
-            </label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              placeholder="you@company.com"
-              className="w-full bg-surface border border-secondary/20 text-on-surface px-4 py-3 text-[16px] placeholder-on-surface-variant/40 focus:outline-none focus:border-secondary transition-colors"
-              style={{ fontFamily: "var(--font-inter)" }}
-            />
-          </div>
-
-          {/* Phone */}
-          <div>
-            <label
-              className="block text-[14px] text-on-surface mb-2 font-medium"
-              style={{ fontFamily: "var(--font-inter)" }}
-            >
-              Phone Number <span className="text-secondary">(optional)</span>
-            </label>
-            <input
-              type="tel"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              placeholder="+1 234 567 890"
-              className="w-full bg-surface border border-secondary/20 text-on-surface px-4 py-3 text-[16px] placeholder-on-surface-variant/40 focus:outline-none focus:border-secondary transition-colors"
-              style={{ fontFamily: "var(--font-inter)" }}
-            />
-          </div>
-
-          {/* Message */}
-          <div>
-            <label
-              className="block text-[14px] text-on-surface mb-2 font-medium"
-              style={{ fontFamily: "var(--font-inter)" }}
-            >
-              Message <span className="text-secondary">(optional)</span>
+            <label className={labelClass} style={{ color: "#5A464B", letterSpacing: ".1em" }}>
+              Message <span style={{ color: "#B8862B", fontWeight: 400 }}>(optional)</span>
             </label>
             <textarea
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               rows={4}
               placeholder="Tell us about your requirements, expected volumes, or any specific questions..."
-              className="w-full bg-surface border border-secondary/20 text-on-surface px-4 py-3 text-[16px] placeholder-on-surface-variant/40 focus:outline-none focus:border-secondary transition-colors resize-none"
-              style={{ fontFamily: "var(--font-inter)" }}
+              className={`${fieldClass} resize-none`}
             />
           </div>
 
-          {/* Error */}
           {status === "error" && (
             <div
-              className="bg-red-900/30 border border-red-500/30 text-red-300 px-4 py-3 text-[14px]"
-              style={{ fontFamily: "var(--font-inter)" }}
+              className="px-4 py-3 text-[14px]"
+              style={{ background: "#FDF0EE", border: "1px solid #E4B4A8", color: "#8A2B1B" }}
             >
               {errorMsg}
             </div>
           )}
 
-          {/* Submit */}
           <button
             type="submit"
             disabled={submitting}
-            className="btn-primary w-full text-[12px] tracking-[0.1em] py-4 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-            style={{ fontFamily: "var(--font-inter)", fontWeight: 600 }}
+            className="w-full text-[15px] font-semibold cursor-pointer transition-colors hover:bg-[#4A0B1F] disabled:opacity-50 disabled:cursor-not-allowed"
+            style={{ background: "#5E0F28", color: "#FFFFFF", minHeight: "52px" }}
           >
-            {submitting ? "SUBMITTING..." : "SUBMIT INQUIRY"}
+            {submitting ? "Submitting…" : "Submit inquiry"}
           </button>
 
-          <p
-            className="text-[12px] text-center text-on-surface-variant/60"
-            style={{ fontFamily: "var(--font-inter)" }}
-          >
+          <p className="m-0 text-[12px] text-center leading-[1.6]" style={{ color: "#5A464B" }}>
             By submitting, you agree to our{" "}
-            <Link href="/" className="text-secondary hover:underline">
+            <Link href="/" className="underline underline-offset-2" style={{ color: "#5E0F28" }}>
               Privacy Policy
             </Link>
             . Your data is kept confidential.
@@ -292,8 +293,8 @@ export default function InquiryPage() {
     <main>
       <Suspense
         fallback={
-          <section className="min-h-dvh flex items-center justify-center pt-24">
-            <div className="text-on-surface-variant">Loading...</div>
+          <section className="min-h-[60vh] flex items-center justify-center">
+            <div className="text-[14px]" style={{ color: "#5A464B" }}>Loading…</div>
           </section>
         }
       >

@@ -347,14 +347,6 @@ textarea:focus-visible {
   }
 }
 
-/* Performance: content-visibility for off-screen sections */
-@media (min-width: 768px) {
-  section {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 600px;
-  }
-}
-
 /* ==========================================================================
    Aksharkala heritage design system — cream, maroon, gold
    ========================================================================== */

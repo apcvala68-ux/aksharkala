@@ -20,9 +20,9 @@ export function StatCard({ title, value, icon: Icon, trend, subtitle }: StatCard
       <div className="flex items-start justify-between mb-4">
         <div
           className="w-10 h-10 rounded-lg flex items-center justify-center"
-          style={{ background: "rgba(198,169,114,0.1)" }}
+          style={{ background: "rgba(212,162,76,0.1)" }}
         >
-          <Icon size={20} style={{ color: "#C6A972" }} />
+          <Icon size={20} style={{ color: "#D4A24C" }} />
         </div>
         {trend && (
           <span

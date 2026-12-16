@@ -138,7 +138,7 @@ export default function SectionEditorPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="w-8 h-8 border-2 rounded-full animate-spin" style={{ borderColor: "#534344", borderTopColor: "#C6A972" }} />
+        <div className="w-8 h-8 border-2 rounded-full animate-spin" style={{ borderColor: "#534344", borderTopColor: "#D4A24C" }} />
       </div>
     );
   }
@@ -194,7 +194,7 @@ export default function SectionEditorPage() {
             <button
               onClick={() => addArrayItem(path, template)}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-semibold uppercase tracking-[0.05em] transition-colors cursor-pointer"
-              style={{ background: "rgba(198,169,114,0.15)", color: "#C6A972", fontFamily: "var(--font-inter)" }}
+              style={{ background: "rgba(212,162,76,0.15)", color: "#D4A24C", fontFamily: "var(--font-inter)" }}
             >
               <Plus size={14} /> Add
             </button>
@@ -258,7 +258,7 @@ export default function SectionEditorPage() {
                         <label
                           htmlFor={`upload-${path}-${i}-${field.key}`}
                           className="px-3 py-2 rounded-lg text-[11px] font-semibold cursor-pointer whitespace-nowrap"
-                          style={{ background: "rgba(198,169,114,0.15)", color: "#C6A972", fontFamily: "var(--font-inter)" }}
+                          style={{ background: "rgba(212,162,76,0.15)", color: "#D4A24C", fontFamily: "var(--font-inter)" }}
                         >
                           Upload
                         </label>
@@ -332,7 +332,7 @@ export default function SectionEditorPage() {
           <ArrowLeft size={18} />
         </button>
         <div>
-          <h1 className="text-[24px] font-bold" style={{ fontFamily: "var(--font-playfair-display)", color: "#e8e2d6" }}>
+          <h1 className="text-[24px] font-bold" style={{ fontFamily: "var(--font-anton)", color: "#e8e2d6" }}>
             {section.name}
           </h1>
           <p className="text-[12px]" style={{ color: "#534344", fontFamily: "var(--font-inter)" }}>
@@ -383,7 +383,7 @@ export default function SectionEditorPage() {
                 const file = e.target.files?.[0];
                 if (file) handleImageUpload(file, (url) => updateContent("image", url));
               }} />
-              <label htmlFor="upload-journey-image" className="px-4 py-3 rounded-lg text-[12px] font-semibold cursor-pointer" style={{ background: "rgba(198,169,114,0.15)", color: "#C6A972", fontFamily: "var(--font-inter)" }}>
+              <label htmlFor="upload-journey-image" className="px-4 py-3 rounded-lg text-[12px] font-semibold cursor-pointer" style={{ background: "rgba(212,162,76,0.15)", color: "#D4A24C", fontFamily: "var(--font-inter)" }}>
                 Upload
               </label>
             </div>
@@ -443,7 +443,7 @@ export default function SectionEditorPage() {
             onClick={save}
             disabled={saving}
             className="px-8 py-3 rounded-lg text-[12px] font-semibold uppercase tracking-[0.1em] transition-all cursor-pointer disabled:opacity-50"
-            style={{ background: "#C6A972", color: "#0B0B0C", fontFamily: "var(--font-inter)" }}
+            style={{ background: "#D4A24C", color: "#0B0B0C", fontFamily: "var(--font-inter)" }}
           >
             {saving ? "Saving..." : "Save Section"}
           </button>

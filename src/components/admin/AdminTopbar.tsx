@@ -55,7 +55,7 @@ export function AdminTopbar() {
         <div className="flex items-center gap-3">
           <div
             className="w-8 h-8 rounded-full flex items-center justify-center text-[12px] font-semibold"
-            style={{ background: "#584416", color: "#C6A972" }}
+            style={{ background: "#5E0F28", color: "#D4A24C" }}
           >
             {adminUser?.full_name?.charAt(0) || adminUser?.email?.charAt(0) || "A"}
           </div>

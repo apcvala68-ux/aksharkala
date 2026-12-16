@@ -88,7 +88,7 @@ export default function AdminDashboard() {
           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-[12px] tracking-[0.1em] uppercase font-semibold transition-colors cursor-pointer"
           style={{
             fontFamily: "var(--font-inter)",
-            background: "#C6A972",
+            background: "#D4A24C",
             color: "#0B0B0C",
           }}
         >
@@ -138,7 +138,7 @@ export default function AdminDashboard() {
           <Link
             href="/admin/inquiries"
             className="flex items-center gap-1 text-[12px] transition-colors cursor-pointer hover:underline"
-            style={{ fontFamily: "var(--font-inter)", color: "#C6A972" }}
+            style={{ fontFamily: "var(--font-inter)", color: "#D4A24C" }}
           >
             View All <ArrowRight size={14} />
           </Link>
@@ -148,7 +148,7 @@ export default function AdminDashboard() {
           <div className="p-8 text-center">
             <div
               className="w-6 h-6 border-2 rounded-full animate-spin mx-auto"
-              style={{ borderColor: "#534344", borderTopColor: "#C6A972" }}
+              style={{ borderColor: "#534344", borderTopColor: "#D4A24C" }}
             />
           </div>
         ) : stats.recentInquiries.length === 0 ? (
@@ -171,7 +171,7 @@ export default function AdminDashboard() {
                 <div className="flex items-center gap-4 min-w-0">
                   <div
                     className="w-9 h-9 rounded-lg flex items-center justify-center text-[11px] font-semibold shrink-0"
-                    style={{ background: "#584416", color: "#C6A972" }}
+                    style={{ background: "#5E0F28", color: "#D4A24C" }}
                   >
                     {inquiry.company_name.charAt(0)}
                   </div>

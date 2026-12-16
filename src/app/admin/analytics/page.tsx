@@ -32,7 +32,7 @@ interface OrdersData {
   delivered: number;
 }
 
-const COLORS = ["#C6A972", "#22C55E", "#3B82F6", "#EAB308", "#EF4444", "#8B5CF6"];
+const COLORS = ["#D4A24C", "#22C55E", "#3B82F6", "#EAB308", "#EF4444", "#8B5CF6"];
 
 export default function AnalyticsPage() {
   const [summary, setSummary] = useState<Summary | null>(null);
@@ -63,7 +63,7 @@ export default function AnalyticsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="w-6 h-6 border-2 rounded-full animate-spin" style={{ borderColor: "#534344", borderTopColor: "#C6A972" }} />
+        <div className="w-6 h-6 border-2 rounded-full animate-spin" style={{ borderColor: "#534344", borderTopColor: "#D4A24C" }} />
       </div>
     );
   }
@@ -129,7 +129,7 @@ export default function AnalyticsPage() {
                 contentStyle={{ background: "#15130d", border: "1px solid #534344", borderRadius: "8px", fontSize: "12px" }}
                 labelStyle={{ color: "#e8e2d6" }}
               />
-              <Line type="monotone" dataKey="inquiries" stroke="#C6A972" strokeWidth={2} dot={{ fill: "#C6A972" }} />
+              <Line type="monotone" dataKey="inquiries" stroke="#D4A24C" strokeWidth={2} dot={{ fill: "#D4A24C" }} />
             </LineChart>
           </ResponsiveContainer>
         </ChartCard>

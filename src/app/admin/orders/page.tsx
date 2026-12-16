@@ -83,7 +83,7 @@ export default function OrdersPage() {
       key: "id",
       label: "Order #",
       sortable: true,
-      render: (item) => <span className="font-medium" style={{ color: "#C6A972" }}>#{item.id}</span>,
+      render: (item) => <span className="font-medium" style={{ color: "#D4A24C" }}>#{item.id}</span>,
     },
     {
       key: "company_name",
@@ -160,7 +160,7 @@ export default function OrdersPage() {
             <button
               onClick={() => setShowCreate(true)}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-[12px] tracking-[0.1em] uppercase font-semibold transition-colors cursor-pointer"
-              style={{ fontFamily: "var(--font-inter)", background: "#C6A972", color: "#0B0B0C" }}
+              style={{ fontFamily: "var(--font-inter)", background: "#D4A24C", color: "#0B0B0C" }}
             >
               <Plus size={16} /> New Order
             </button>
@@ -179,9 +179,9 @@ export default function OrdersPage() {
             }`}
             style={{
               fontFamily: "var(--font-inter)",
-              background: status === tab ? "rgba(198,169,114,0.15)" : "transparent",
-              color: status === tab ? "#C6A972" : "#d9c1c2",
-              border: status === tab ? "1px solid rgba(198,169,114,0.3)" : "1px solid transparent",
+              background: status === tab ? "rgba(212,162,76,0.15)" : "transparent",
+              color: status === tab ? "#D4A24C" : "#d9c1c2",
+              border: status === tab ? "1px solid rgba(212,162,76,0.3)" : "1px solid transparent",
             }}
           >
             {tab === "" ? "All" : tab.charAt(0).toUpperCase() + tab.slice(1)}
@@ -320,7 +320,7 @@ function CreateOrderModal({ open, onClose, onCreated }: { open: boolean; onClose
           <button type="button" onClick={onClose} className="px-5 py-2.5 rounded-lg text-[13px] font-medium cursor-pointer hover:bg-white/5" style={{ color: "#d9c1c2", border: "1px solid #534344" }}>
             Cancel
           </button>
-          <button type="submit" disabled={saving} className="px-5 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer disabled:opacity-50" style={{ background: "#C6A972", color: "#0B0B0C" }}>
+          <button type="submit" disabled={saving} className="px-5 py-2.5 rounded-lg text-[13px] font-semibold cursor-pointer disabled:opacity-50" style={{ background: "#D4A24C", color: "#0B0B0C" }}>
             {saving ? "Creating..." : "Create Order"}
           </button>
         </div>

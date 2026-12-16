@@ -125,7 +125,7 @@ export default function InquiriesPage() {
               type="checkbox"
               checked={selectedIds.includes(item.id)}
               onChange={() => toggleSelect(item.id)}
-              className="w-4 h-4 rounded cursor-pointer accent-[#C6A972]"
+              className="w-4 h-4 rounded cursor-pointer accent-[#D4A24C]"
             />
           ),
         }]
@@ -138,7 +138,7 @@ export default function InquiriesPage() {
         <div className="flex items-center gap-3">
           <div
             className="w-8 h-8 rounded-lg flex items-center justify-center text-[11px] font-semibold shrink-0"
-            style={{ background: "#584416", color: "#C6A972" }}
+            style={{ background: "#5E0F28", color: "#D4A24C" }}
           >
             {item.company_name.charAt(0)}
           </div>
@@ -180,7 +180,7 @@ export default function InquiriesPage() {
         <Link
           href={`/admin/inquiries/${item.id}`}
           className="text-[12px] font-medium transition-colors cursor-pointer hover:underline"
-          style={{ fontFamily: "var(--font-inter)", color: "#C6A972" }}
+          style={{ fontFamily: "var(--font-inter)", color: "#D4A24C" }}
         >
           View
         </Link>
@@ -212,10 +212,10 @@ export default function InquiriesPage() {
       {!isViewer && selectedIds.length > 0 && (
         <div
           className="flex items-center gap-3 px-4 py-3 rounded-lg border"
-          style={{ background: "rgba(198,169,114,0.08)", borderColor: "rgba(198,169,114,0.3)" }}
+          style={{ background: "rgba(212,162,76,0.08)", borderColor: "rgba(212,162,76,0.3)" }}
         >
-          <CheckSquare size={16} style={{ color: "#C6A972" }} />
-          <span className="text-[13px] font-medium" style={{ color: "#C6A972" }}>
+          <CheckSquare size={16} style={{ color: "#D4A24C" }} />
+          <span className="text-[13px] font-medium" style={{ color: "#D4A24C" }}>
             {selectedIds.length} selected
           </span>
           <select
@@ -233,7 +233,7 @@ export default function InquiriesPage() {
             onClick={() => bulkAction && setShowBulkConfirm(true)}
             disabled={!bulkAction}
             className="px-3 py-1.5 rounded-lg text-[12px] font-semibold cursor-pointer disabled:opacity-40"
-            style={{ background: "#C6A972", color: "#0B0B0C" }}
+            style={{ background: "#D4A24C", color: "#0B0B0C" }}
           >
             Apply
           </button>
@@ -258,9 +258,9 @@ export default function InquiriesPage() {
             }`}
             style={{
               fontFamily: "var(--font-inter)",
-              background: status === tab ? "rgba(198,169,114,0.15)" : "transparent",
-              color: status === tab ? "#C6A972" : "#d9c1c2",
-              border: status === tab ? "1px solid rgba(198,169,114,0.3)" : "1px solid transparent",
+              background: status === tab ? "rgba(212,162,76,0.15)" : "transparent",
+              color: status === tab ? "#D4A24C" : "#d9c1c2",
+              border: status === tab ? "1px solid rgba(212,162,76,0.3)" : "1px solid transparent",
             }}
           >
             {tab === "" ? "All" : tab.charAt(0).toUpperCase() + tab.slice(1)}
