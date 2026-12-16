@@ -1,60 +1,71 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@/utils/supabase/server";
+import { getDb, COL, toDto, escapeRegex, parsePagination, parseSort, startOfDay, nextDay } from "@/lib/db";
+import { requireAdmin } from "@/lib/api-auth";
 
 export async function GET(request: NextRequest) {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const auth = await requireAdmin();
+  if (auth.response) return auth.response;
 
-  const { searchParams } = new URL(request.url);
-  const search = searchParams.get("search") || "";
-  const status = searchParams.get("status") || "";
-  const page = parseInt(searchParams.get("page") || "1");
-  const limit = parseInt(searchParams.get("limit") || "10");
-  const sort = searchParams.get("sort") || "created_at";
-  const order = searchParams.get("order") || "desc";
-  const dateFrom = searchParams.get("dateFrom") || "";
-  const dateTo = searchParams.get("dateTo") || "";
+  try {
+    const { searchParams } = new URL(request.url);
+    const search = searchParams.get("search") || "";
+    const status = searchParams.get("status") || "";
+    const dateFrom = searchParams.get("dateFrom") || "";
+    const dateTo = searchParams.get("dateTo") || "";
+    const { page, limit, skip } = parsePagination(searchParams, 10);
+    const { field, dir } = parseSort(searchParams, "created_at", -1);
 
-  let query = supabase.from("inquiries").select("*, products(title)", { count: "exact" });
+    const filter: Record<string, unknown> = {};
+    if (status) filter.status = status;
+    if (dateFrom || dateTo) {
+      const range: Record<string, Date> = {};
+      if (dateFrom) range.$gte = startOfDay(dateFrom);
+      if (dateTo) range.$lt = nextDay(dateTo);
+      filter.created_at = range;
+    }
+    if (search) {
+      const rx = { $regex: escapeRegex(search), $options: "i" };
+      filter.$or = [{ company_name: rx }, { contact_name: rx }, { email: rx }];
+    }
 
-  if (search) {
-    query = query.or(`company_name.ilike.%${search}%,contact_name.ilike.%${search}%,email.ilike.%${search}%`);
+    const db = await getDb();
+    const col = db.collection(COL.inquiries);
+
+    const [total, docs] = await Promise.all([
+      col.countDocuments(filter),
+      col
+        .aggregate([
+          { $match: filter },
+          { $sort: { [field]: dir } },
+          { $skip: skip },
+          { $limit: limit },
+          {
+            $lookup: {
+              from: COL.products,
+              localField: "product_id",
+              foreignField: "_id",
+              as: "_product",
+            },
+          },
+          { $unwind: { path: "$_product", preserveNullAndEmptyArrays: true } },
+          {
+            $addFields: {
+              products: { $ifNull: [{ title: "$_product.title" }, null] },
+            },
+          },
+          { $project: { _product: 0 } },
+        ])
+        .toArray(),
+    ]);
+
+    return NextResponse.json({
+      inquiries: docs.map((d) => toDto(d as Record<string, unknown>)),
+      total,
+      page,
+      totalPages: Math.ceil(total / limit),
+    });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Database error";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
-  if (status) {
-    query = query.eq("status", status);
-  }
-  if (dateFrom) {
-    query = query.gte("created_at", new Date(dateFrom).toISOString());
-  }
-  if (dateTo) {
-    const to = new Date(dateTo);
-    to.setDate(to.getDate() + 1);
-    query = query.lt("created_at", to.toISOString());
-  }
-
-  const from = (page - 1) * limit;
-  const to = from + limit - 1;
-
-  const sortColumns: Record<string, string> = {
-    created_at: "created_at",
-    company_name: "company_name",
-    contact_name: "contact_name",
-    status: "status",
-    id: "id",
-  };
-  const sortCol = sortColumns[sort] || "created_at";
-
-  const { data, count, error } = await query
-    .order(sortCol, { ascending: order === "asc" })
-    .range(from, to);
-
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-
-  return NextResponse.json({
-    inquiries: data || [],
-    total: count || 0,
-    page,
-    totalPages: Math.ceil((count || 0) / limit),
-  });
 }

@@ -1,115 +1,126 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@/utils/supabase/server";
+import { getDb, COL, toDto, toDtos, logActivity } from "@/lib/db";
+import { requireAdmin } from "@/lib/api-auth";
 
-export async function GET(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+type Params = { params: Promise<{ id: string }> };
+
+export async function GET(_request: NextRequest, { params }: Params) {
+  const auth = await requireAdmin();
+  if (auth.response) return auth.response;
 
   const { id } = await params;
-  const { data, error } = await supabase
-    .from("collections")
-    .select("*")
-    .eq("id", id)
-    .single();
+  const numericId = Number(id);
+  if (Number.isNaN(numericId)) {
+    return NextResponse.json({ error: "Invalid id" }, { status: 400 });
+  }
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 404 });
+  const db = await getDb();
+  const collection = await db
+    .collection(COL.collections)
+    .findOne({ _id: numericId as unknown as never });
 
-  // Get linked products
-  const { data: links } = await supabase
-    .from("collection_products")
-    .select("product_id, sort_order")
-    .eq("collection_id", id)
-    .order("sort_order");
+  if (!collection) return NextResponse.json({ error: "Collection not found" }, { status: 404 });
 
-  const productIds = links?.map((l) => l.product_id) || [];
-  let products: any[] = [];
+  const links = await db
+    .collection(COL.collectionProducts)
+    .find({ collection_id: numericId })
+    .sort({ sort_order: 1 })
+    .toArray();
+
+  const productIds = links.map((l) => l.product_id);
+  let products: Record<string, unknown>[] = [];
+
   if (productIds.length > 0) {
-    const { data: prods } = await supabase
-      .from("products")
-      .select("*")
-      .in("id", productIds);
-    products = prods || [];
+    const docs = await db
+      .collection(COL.products)
+      .find({ _id: { $in: productIds } })
+      .toArray();
+    const byId = new Map(docs.map((d) => [d._id, d]));
+    products = productIds
+      .map((pid) => byId.get(pid))
+      .filter((d): d is NonNullable<typeof d> => d != null)
+      .map((d) => toDto(d)!);
   }
 
-  return NextResponse.json({ collection: data, products });
+  return NextResponse.json({ collection: toDto(collection), products });
 }
 
-export async function PUT(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+export async function PUT(request: NextRequest, { params }: Params) {
+  const auth = await requireAdmin();
+  if (auth.response) return auth.response;
 
   const { id } = await params;
-  const body = await request.json();
-  const { product_ids, ...collectionData } = body;
+  const numericId = Number(id);
+  if (Number.isNaN(numericId)) {
+    return NextResponse.json({ error: "Invalid id" }, { status: 400 });
+  }
 
-  const { data, error } = await supabase
-    .from("collections")
-    .update(collectionData)
-    .eq("id", id)
-    .select()
-    .single();
+  try {
+    const body = await request.json();
+    const {
+      product_ids,
+      id: _ignoredId,
+      _id: _ignoredMongoId,
+      ...collectionData
+    } = body;
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    const db = await getDb();
+    const result = await db
+      .collection(COL.collections)
+      .findOneAndUpdate(
+        { _id: numericId as unknown as never },
+        { $set: collectionData },
+        { returnDocument: "after" }
+      );
 
-  // Update product links if provided
-  if (product_ids !== undefined) {
-    await supabase.from("collection_products").delete().eq("collection_id", id);
-    if (product_ids.length > 0) {
-      const links = product_ids.map((pid: number, idx: number) => ({
-        collection_id: parseInt(id),
-        product_id: pid,
-        sort_order: idx,
-      }));
-      await supabase.from("collection_products").insert(links);
+    if (!result) return NextResponse.json({ error: "Collection not found" }, { status: 404 });
+
+    if (Array.isArray(product_ids)) {
+      await db.collection(COL.collectionProducts).deleteMany({ collection_id: numericId });
+      if (product_ids.length > 0) {
+        await db.collection(COL.collectionProducts).insertMany(
+          product_ids.map((pid: number, idx: number) => ({
+            collection_id: numericId,
+            product_id: Number(pid),
+            sort_order: idx,
+          }))
+        );
+      }
     }
+
+    await logActivity(auth.session.id, "updated", "product", numericId, {
+      ...collectionData,
+      type: "collection",
+    });
+
+    return NextResponse.json({ collection: toDto(result as Record<string, unknown>) });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Database error";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
-
-  await supabase.from("activity_log").insert({
-    admin_id: user.id,
-    action: "updated",
-    entity_type: "product",
-    entity_id: parseInt(id),
-    details: { ...collectionData, type: "collection" },
-  });
-
-  return NextResponse.json({ collection: data });
 }
 
-export async function DELETE(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+export async function DELETE(_request: NextRequest, { params }: Params) {
+  const auth = await requireAdmin();
+  if (auth.response) return auth.response;
 
   const { id } = await params;
+  const numericId = Number(id);
+  if (Number.isNaN(numericId)) {
+    return NextResponse.json({ error: "Invalid id" }, { status: 400 });
+  }
 
-  // Delete links first
-  await supabase.from("collection_products").delete().eq("collection_id", id);
+  const db = await getDb();
+  await db.collection(COL.collectionProducts).deleteMany({ collection_id: numericId });
+  const result = await db
+    .collection(COL.collections)
+    .deleteOne({ _id: numericId as unknown as never });
 
-  const { error } = await supabase
-    .from("collections")
-    .delete()
-    .eq("id", id);
+  if (result.deletedCount === 0) {
+    return NextResponse.json({ error: "Collection not found" }, { status: 404 });
+  }
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-
-  await supabase.from("activity_log").insert({
-    admin_id: user.id,
-    action: "deleted",
-    entity_type: "product",
-    entity_id: parseInt(id),
-    details: { type: "collection" },
-  });
+  await logActivity(auth.session.id, "deleted", "product", numericId, { type: "collection" });
 
   return NextResponse.json({ success: true });
 }

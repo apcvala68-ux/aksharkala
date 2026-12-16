@@ -1,19 +1,29 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
-import { createClient } from "@/utils/supabase/client";
-import { User } from "@supabase/supabase-js";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  useCallback,
+  ReactNode,
+} from "react";
 
-interface AdminUser {
-  id: string;
+export interface AdminUser {
+  id: number;
   email: string;
   full_name: string | null;
   role: "super_admin" | "admin" | "viewer";
   avatar_url: string | null;
 }
 
+interface AuthUser {
+  id: number;
+  email: string;
+}
+
 interface AuthContextType {
-  user: User | null;
+  user: AuthUser | null;
   adminUser: AdminUser | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<{ error?: string }>;
@@ -24,67 +34,69 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AdminAuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<AuthUser | null>(null);
   const [adminUser, setAdminUser] = useState<AdminUser | null>(null);
   const [loading, setLoading] = useState(true);
-  const supabase = createClient();
 
-  const fetchAdminUser = async (userId: string) => {
-    const { data } = await supabase
-      .from("admin_users")
-      .select("*")
-      .eq("id", userId)
-      .single();
-    return data as AdminUser | null;
-  };
-
-  useEffect(() => {
-    const getUser = async () => {
-      const { data: { user: authUser } } = await supabase.auth.getUser();
-      setUser(authUser);
-      if (authUser) {
-        const admin = await fetchAdminUser(authUser.id);
-        setAdminUser(admin);
+  const loadSession = useCallback(async () => {
+    try {
+      const res = await fetch("/api/auth/me", { cache: "no-store" });
+      if (!res.ok) {
+        setUser(null);
+        setAdminUser(null);
+        return;
       }
+      const data = await res.json();
+      if (data?.user) {
+        setUser({ id: data.user.id, email: data.user.email });
+        setAdminUser(data.admin as AdminUser);
+      } else {
+        setUser(null);
+        setAdminUser(null);
+      }
+    } catch {
+      setUser(null);
+      setAdminUser(null);
+    } finally {
       setLoading(false);
-    };
-    getUser();
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (_event, session) => {
-        setUser(session?.user ?? null);
-        if (session?.user) {
-          const admin = await fetchAdminUser(session.user.id);
-          setAdminUser(admin);
-        } else {
-          setAdminUser(null);
-        }
-      }
-    );
-
-    return () => subscription.unsubscribe();
+    }
   }, []);
 
+  useEffect(() => {
+    // Session is fetched once on mount; setState happens after the request resolves.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    loadSession();
+  }, [loadSession]);
+
   const signIn = async (email: string, password: string) => {
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-    if (error) return { error: error.message };
-    return {};
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        return { error: data.error || "Login failed" };
+      }
+      await loadSession();
+      return {};
+    } catch {
+      return { error: "Network error. Please try again." };
+    }
   };
 
   const signOut = async () => {
-    await supabase.auth.signOut();
-    setUser(null);
-    setAdminUser(null);
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+    } finally {
+      setUser(null);
+      setAdminUser(null);
+    }
   };
 
   const refreshAdmin = async () => {
-    if (user) {
-      const admin = await fetchAdminUser(user.id);
-      setAdminUser(admin);
-    }
+    await loadSession();
   };
 
   return (

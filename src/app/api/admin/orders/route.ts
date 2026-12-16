@@ -1,95 +1,107 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@/utils/supabase/server";
+import { getDb, COL, toDto, nextId, escapeRegex, parsePagination, parseSort, logActivity } from "@/lib/db";
+import { requireAdmin } from "@/lib/api-auth";
 
 export async function GET(request: NextRequest) {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const auth = await requireAdmin();
+  if (auth.response) return auth.response;
 
-  const { searchParams } = new URL(request.url);
-  const status = searchParams.get("status") || "";
-  const search = searchParams.get("search") || "";
-  const sort = searchParams.get("sort") || "created_at";
-  const order = searchParams.get("order") || "desc";
-  const page = parseInt(searchParams.get("page") || "1");
-  const limit = parseInt(searchParams.get("limit") || "10");
+  try {
+    const { searchParams } = new URL(request.url);
+    const status = searchParams.get("status") || "";
+    const search = searchParams.get("search") || "";
+    const { page, limit, skip } = parsePagination(searchParams, 10);
+    const { field, dir } = parseSort(searchParams, "created_at", -1);
 
-  let query = supabase.from("orders").select("*, products(title)", { count: "exact" });
+    const filter: Record<string, unknown> = {};
+    if (status) filter.status = status;
+    if (search) {
+      const rx = { $regex: escapeRegex(search), $options: "i" };
+      filter.$or = [{ company_name: rx }, { contact_name: rx }, { email: rx }];
+    }
 
-  if (status) {
-    query = query.eq("status", status);
+    const db = await getDb();
+    const col = db.collection(COL.orders);
+
+    const [total, docs] = await Promise.all([
+      col.countDocuments(filter),
+      col
+        .aggregate([
+          { $match: filter },
+          { $sort: { [field]: dir } },
+          { $skip: skip },
+          { $limit: limit },
+          {
+            $lookup: {
+              from: COL.products,
+              localField: "product_id",
+              foreignField: "_id",
+              as: "_product",
+            },
+          },
+          { $unwind: { path: "$_product", preserveNullAndEmptyArrays: true } },
+          {
+            $addFields: {
+              products: { $ifNull: [{ title: "$_product.title" }, null] },
+            },
+          },
+          { $project: { _product: 0 } },
+        ])
+        .toArray(),
+    ]);
+
+    return NextResponse.json({
+      orders: docs.map((d) => toDto(d as Record<string, unknown>)),
+      total,
+      page,
+      totalPages: Math.ceil(total / limit),
+    });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Database error";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
-
-  if (search) {
-    query = query.or(`company_name.ilike.%${search}%,contact_name.ilike.%${search}%,email.ilike.%${search}%`);
-  }
-
-  const sortColumns: Record<string, string> = {
-    created_at: "created_at",
-    company_name: "company_name",
-    status: "status",
-    total_value: "total_value",
-    id: "id",
-  };
-  const sortCol = sortColumns[sort] || "created_at";
-  const ascending = order === "asc";
-
-  const from = (page - 1) * limit;
-  const to = from + limit - 1;
-
-  const { data, count, error } = await query
-    .order(sortCol, { ascending })
-    .range(from, to);
-
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-
-  return NextResponse.json({
-    orders: data || [],
-    total: count || 0,
-    page,
-    totalPages: Math.ceil((count || 0) / limit),
-  });
 }
 
 export async function POST(request: NextRequest) {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const auth = await requireAdmin();
+  if (auth.response) return auth.response;
 
-  const body = await request.json();
-  const { company_name, contact_name, email, phone, product_id, quantity, notes, total_value, currency } = body;
+  try {
+    const body = await request.json();
+    const { company_name, contact_name, email, phone, product_id, quantity, notes, total_value, currency } = body;
 
-  if (!company_name || !contact_name || !email) {
-    return NextResponse.json({ error: "Company, contact, and email are required" }, { status: 400 });
+    if (!company_name || !contact_name || !email) {
+      return NextResponse.json(
+        { error: "Company, contact, and email are required" },
+        { status: 400 }
+      );
+    }
+
+    const db = await getDb();
+    const id = await nextId(COL.orders);
+    const order = {
+      _id: id,
+      inquiry_id: null,
+      product_id: product_id ? Number(product_id) : null,
+      company_name,
+      contact_name,
+      email,
+      phone: phone ?? null,
+      status: "quoted",
+      total_value: total_value ? parseFloat(total_value) : null,
+      currency: currency || "INR",
+      quantity: quantity ? parseInt(quantity, 10) : null,
+      notes: notes ?? null,
+      created_at: new Date(),
+      updated_at: new Date(),
+    };
+
+    await db.collection(COL.orders).insertOne(order);
+    await logActivity(auth.session.id, "created", "order", id, { company_name, product_id });
+
+    return NextResponse.json({ order: toDto(order) }, { status: 201 });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Database error";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
-
-  const insertData: Record<string, unknown> = {
-    company_name,
-    contact_name,
-    email,
-    phone,
-    product_id: product_id || null,
-    quantity: quantity ? parseInt(quantity) : null,
-    notes,
-  };
-  if (total_value) insertData.total_value = parseFloat(total_value);
-  if (currency) insertData.currency = currency;
-
-  const { data, error } = await supabase
-    .from("orders")
-    .insert(insertData)
-    .select()
-    .single();
-
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-
-  await supabase.from("activity_log").insert({
-    admin_id: user.id,
-    action: "created",
-    entity_type: "order",
-    entity_id: data.id,
-    details: { company_name, product_id },
-  });
-
-  return NextResponse.json({ order: data }, { status: 201 });
 }

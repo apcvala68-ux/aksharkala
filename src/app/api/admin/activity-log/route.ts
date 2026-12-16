@@ -1,21 +1,26 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@/utils/supabase/server";
+import { getDb, COL, toDtos } from "@/lib/db";
+import { requireAdmin } from "@/lib/api-auth";
 
 export async function GET(request: NextRequest) {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const auth = await requireAdmin();
+  if (auth.response) return auth.response;
 
-  const { searchParams } = new URL(request.url);
-  const limit = parseInt(searchParams.get("limit") || "50");
+  try {
+    const { searchParams } = new URL(request.url);
+    const limit = Math.min(200, parseInt(searchParams.get("limit") || "50", 10) || 50);
 
-  const { data, error } = await supabase
-    .from("activity_log")
-    .select("*")
-    .order("created_at", { ascending: false })
-    .limit(limit);
+    const db = await getDb();
+    const docs = await db
+      .collection(COL.activityLog)
+      .find({})
+      .sort({ created_at: -1 })
+      .limit(limit)
+      .toArray();
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-
-  return NextResponse.json({ logs: data || [] });
+    return NextResponse.json({ logs: toDtos(docs) });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Database error";
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
 }

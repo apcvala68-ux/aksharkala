@@ -1,49 +1,47 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@/utils/supabase/server";
+import { getDb, COL, toDto } from "@/lib/db";
 
 export async function GET(
-  request: NextRequest,
+  _request: NextRequest,
   { params }: { params: Promise<{ slug: string }> }
 ) {
-  const supabase = await createClient();
-  const { slug } = await params;
+  try {
+    const { slug } = await params;
+    const db = await getDb();
 
-  // Get collection by slug
-  const { data: collection, error: colError } = await supabase
-    .from("collections")
-    .select("*")
-    .eq("slug", slug)
-    .eq("is_active", true)
-    .single();
+    const collection = await db
+      .collection(COL.collections)
+      .findOne({ slug, is_active: { $ne: false } });
 
-  if (colError || !collection) {
-    return NextResponse.json({ error: "Collection not found" }, { status: 404 });
-  }
-
-  // Get linked product IDs
-  const { data: links } = await supabase
-    .from("collection_products")
-    .select("product_id, sort_order")
-    .eq("collection_id", collection.id)
-    .order("sort_order");
-
-  const productIds = links?.map((l) => l.product_id) || [];
-
-  let products: any[] = [];
-  if (productIds.length > 0) {
-    const { data: prods } = await supabase
-      .from("products")
-      .select("*")
-      .in("id", productIds)
-      .order("id");
-
-    // Sort products by the order defined in collection_products
-    if (prods) {
-      products = productIds
-        .map((pid) => prods.find((p) => p.id === pid))
-        .filter(Boolean);
+    if (!collection) {
+      return NextResponse.json({ error: "Collection not found" }, { status: 404 });
     }
-  }
 
-  return NextResponse.json({ collection, products });
+    const links = await db
+      .collection(COL.collectionProducts)
+      .find({ collection_id: collection._id })
+      .sort({ sort_order: 1 })
+      .toArray();
+
+    const productIds = links.map((l) => l.product_id);
+
+    let products: Record<string, unknown>[] = [];
+    if (productIds.length > 0) {
+      const docs = await db
+        .collection(COL.products)
+        .find({ _id: { $in: productIds } })
+        .toArray();
+
+      const byId = new Map(docs.map((d) => [d._id, d]));
+      products = productIds
+        .map((pid) => byId.get(pid))
+        .filter((d): d is NonNullable<typeof d> => d != null)
+        .map((d) => toDto(d)!);
+    }
+
+    return NextResponse.json({ collection: toDto(collection), products });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Database error";
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
 }

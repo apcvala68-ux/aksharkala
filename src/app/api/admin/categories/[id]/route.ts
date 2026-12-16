@@ -1,80 +1,80 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@/utils/supabase/server";
+import { getDb, COL, toDto, logActivity } from "@/lib/db";
+import { requireAdmin } from "@/lib/api-auth";
 
-export async function GET(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+type Params = { params: Promise<{ id: string }> };
+
+export async function GET(_request: NextRequest, { params }: Params) {
+  const auth = await requireAdmin();
+  if (auth.response) return auth.response;
 
   const { id } = await params;
-  const { data, error } = await supabase
-    .from("categories")
-    .select("*")
-    .eq("id", id)
-    .single();
+  const numericId = Number(id);
+  if (Number.isNaN(numericId)) {
+    return NextResponse.json({ error: "Invalid id" }, { status: 400 });
+  }
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 404 });
-  return NextResponse.json({ category: data });
+  const db = await getDb();
+  const category = await db.collection(COL.categories).findOne({ _id: numericId as unknown as never });
+  if (!category) return NextResponse.json({ error: "Category not found" }, { status: 404 });
+
+  return NextResponse.json({ category: toDto(category) });
 }
 
-export async function PUT(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+export async function PUT(request: NextRequest, { params }: Params) {
+  const auth = await requireAdmin();
+  if (auth.response) return auth.response;
 
   const { id } = await params;
-  const body = await request.json();
+  const numericId = Number(id);
+  if (Number.isNaN(numericId)) {
+    return NextResponse.json({ error: "Invalid id" }, { status: 400 });
+  }
 
-  const { data, error } = await supabase
-    .from("categories")
-    .update(body)
-    .eq("id", id)
-    .select()
-    .single();
+  try {
+    const body = await request.json();
+    const { id: _ignoredId, _id: _ignoredMongoId, ...updates } = body;
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    const db = await getDb();
+    const result = await db
+      .collection(COL.categories)
+      .findOneAndUpdate(
+        { _id: numericId as unknown as never },
+        { $set: updates },
+        { returnDocument: "after" }
+      );
 
-  await supabase.from("activity_log").insert({
-    admin_id: user.id,
-    action: "updated",
-    entity_type: "product",
-    entity_id: parseInt(id),
-    details: { ...body, type: "category" },
-  });
+    if (!result) return NextResponse.json({ error: "Category not found" }, { status: 404 });
 
-  return NextResponse.json({ category: data });
+    await logActivity(auth.session.id, "updated", "product", numericId, { ...updates, type: "category" });
+
+    return NextResponse.json({ category: toDto(result as Record<string, unknown>) });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Database error";
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
 }
 
-export async function DELETE(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+export async function DELETE(_request: NextRequest, { params }: Params) {
+  const auth = await requireAdmin();
+  if (auth.response) return auth.response;
 
   const { id } = await params;
+  const numericId = Number(id);
+  if (Number.isNaN(numericId)) {
+    return NextResponse.json({ error: "Invalid id" }, { status: 400 });
+  }
 
-  const { error } = await supabase
-    .from("categories")
-    .delete()
-    .eq("id", id);
+  const db = await getDb();
+  const result = await db
+    .collection(COL.categories)
+    .deleteOne({ _id: numericId as unknown as never });
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  if (result.deletedCount === 0) {
+    return NextResponse.json({ error: "Category not found" }, { status: 404 });
+  }
 
-  await supabase.from("activity_log").insert({
-    admin_id: user.id,
-    action: "deleted",
-    entity_type: "product",
-    entity_id: parseInt(id),
-    details: { type: "category" },
-  });
+  await logActivity(auth.session.id, "deleted", "product", numericId, { type: "category" });
 
   return NextResponse.json({ success: true });
 }

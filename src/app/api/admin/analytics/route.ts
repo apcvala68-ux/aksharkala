@@ -1,114 +1,97 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@/utils/supabase/server";
+import { getDb, COL, toDto } from "@/lib/db";
+import { requireAdmin } from "@/lib/api-auth";
 
 export async function GET(request: NextRequest) {
-  const supabase = await createClient();
+  const auth = await requireAdmin();
+  if (auth.response) return auth.response;
+
   const { searchParams } = new URL(request.url);
   const type = searchParams.get("type");
+  const db = await getDb();
 
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  try {
+    switch (type) {
+      case "inquiries": {
+        const col = db.collection(COL.inquiries);
+        const [total, pending, replied, closed, recent] = await Promise.all([
+          col.countDocuments({}),
+          col.countDocuments({ status: "pending" }),
+          col.countDocuments({ status: "replied" }),
+          col.countDocuments({ status: "closed" }),
+          col
+            .aggregate([
+              { $sort: { created_at: -1 } },
+              { $limit: 5 },
+              {
+                $lookup: {
+                  from: COL.products,
+                  localField: "product_id",
+                  foreignField: "_id",
+                  as: "_product",
+                },
+              },
+              { $unwind: { path: "$_product", preserveNullAndEmptyArrays: true } },
+              {
+                $addFields: {
+                  products: { $ifNull: [{ title: "$_product.title" }, null] },
+                },
+              },
+              { $project: { _product: 0 } },
+            ])
+            .toArray(),
+        ]);
 
-  switch (type) {
-    case "inquiries": {
-      const { count: total } = await supabase
-        .from("inquiries")
-        .select("*", { count: "exact", head: true });
+        return NextResponse.json({
+          total,
+          pending,
+          replied,
+          closed,
+          recent: recent.map((d) => toDto(d as Record<string, unknown>)),
+        });
+      }
 
-      const { count: pending } = await supabase
-        .from("inquiries")
-        .select("*", { count: "exact", head: true })
-        .eq("status", "pending");
+      case "orders": {
+        const col = db.collection(COL.orders);
+        const notCancelled = { status: { $ne: "cancelled" } };
+        const [total, quoted, confirmed, processing, shipped, delivered] = await Promise.all([
+          col.countDocuments(notCancelled),
+          col.countDocuments({ status: "quoted" }),
+          col.countDocuments({ status: "confirmed" }),
+          col.countDocuments({ status: "processing" }),
+          col.countDocuments({ status: "shipped" }),
+          col.countDocuments({ status: "delivered" }),
+        ]);
 
-      const { count: replied } = await supabase
-        .from("inquiries")
-        .select("*", { count: "exact", head: true })
-        .eq("status", "replied");
+        return NextResponse.json({ total, quoted, confirmed, processing, shipped, delivered });
+      }
 
-      const { count: closed } = await supabase
-        .from("inquiries")
-        .select("*", { count: "exact", head: true })
-        .eq("status", "closed");
+      case "products": {
+        const total = await db.collection(COL.products).countDocuments({});
+        return NextResponse.json({ total });
+      }
 
-      const { data: recent } = await supabase
-        .from("inquiries")
-        .select("*, products(title)")
-        .order("created_at", { ascending: false })
-        .limit(5);
+      case "summary": {
+        const [totalInquiries, totalOrders, totalProducts] = await Promise.all([
+          db.collection(COL.inquiries).countDocuments({}),
+          db.collection(COL.orders).countDocuments({ status: { $ne: "cancelled" } }),
+          db.collection(COL.products).countDocuments({}),
+        ]);
 
-      return NextResponse.json({ total: total || 0, pending: pending || 0, replied: replied || 0, closed: closed || 0, recent: recent || [] });
+        return NextResponse.json({
+          totalInquiries,
+          totalOrders,
+          totalProducts,
+          conversionRate:
+            totalInquiries > 0 ? Math.round((totalOrders / totalInquiries) * 100) : 0,
+        });
+      }
+
+      default:
+        return NextResponse.json({ error: "Invalid type" }, { status: 400 });
     }
-
-    case "orders": {
-      const { count: total } = await supabase
-        .from("orders")
-        .select("*", { count: "exact", head: true })
-        .neq("status", "cancelled");
-
-      const { count: quoted } = await supabase
-        .from("orders")
-        .select("*", { count: "exact", head: true })
-        .eq("status", "quoted");
-
-      const { count: confirmed } = await supabase
-        .from("orders")
-        .select("*", { count: "exact", head: true })
-        .eq("status", "confirmed");
-
-      const { count: processing } = await supabase
-        .from("orders")
-        .select("*", { count: "exact", head: true })
-        .eq("status", "processing");
-
-      const { count: shipped } = await supabase
-        .from("orders")
-        .select("*", { count: "exact", head: true })
-        .eq("status", "shipped");
-
-      const { count: delivered } = await supabase
-        .from("orders")
-        .select("*", { count: "exact", head: true })
-        .eq("status", "delivered");
-
-      return NextResponse.json({
-        total: total || 0,
-        quoted: quoted || 0,
-        confirmed: confirmed || 0,
-        processing: processing || 0,
-        shipped: shipped || 0,
-        delivered: delivered || 0,
-      });
-    }
-
-    case "products": {
-      const { count: total } = await supabase
-        .from("products")
-        .select("*", { count: "exact", head: true });
-
-      return NextResponse.json({ total: total || 0 });
-    }
-
-    case "summary": {
-      const [inquiriesRes, ordersRes, productsRes] = await Promise.all([
-        supabase.from("inquiries").select("*", { count: "exact", head: true }),
-        supabase.from("orders").select("*", { count: "exact", head: true }).neq("status", "cancelled"),
-        supabase.from("products").select("*", { count: "exact", head: true }),
-      ]);
-
-      const totalInq = inquiriesRes.count || 0;
-      const totalOrd = ordersRes.count || 0;
-
-      return NextResponse.json({
-        totalInquiries: totalInq,
-        totalOrders: totalOrd,
-        totalProducts: productsRes.count || 0,
-        conversionRate: totalInq > 0 ? Math.round((totalOrd / totalInq) * 100) : 0,
-      });
-    }
-
-    default:
-      return NextResponse.json({ error: "Invalid type" }, { status: 400 });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Database error";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

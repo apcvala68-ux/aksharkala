@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@/utils/supabase/server";
+import { getDb, COL, toDto } from "@/lib/db";
+import { requireAdmin } from "@/lib/api-auth";
 
 export async function PUT(request: NextRequest) {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const auth = await requireAdmin();
+  if (auth.response) return auth.response;
 
   const body = await request.json();
   const { full_name } = body;
@@ -13,14 +13,21 @@ export async function PUT(request: NextRequest) {
     return NextResponse.json({ error: "Full name is required" }, { status: 400 });
   }
 
-  const { data, error } = await supabase
-    .from("admin_users")
-    .update({ full_name: full_name.trim() })
-    .eq("id", user.id)
-    .select()
-    .single();
+  try {
+    const db = await getDb();
+    const result = await db
+      .collection(COL.adminUsers)
+      .findOneAndUpdate(
+        { _id: auth.session.id as unknown as never },
+        { $set: { full_name: full_name.trim() } },
+        { returnDocument: "after" }
+      );
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    if (!result) return NextResponse.json({ error: "Admin not found" }, { status: 404 });
 
-  return NextResponse.json({ admin: data });
+    return NextResponse.json({ admin: toDto(result as Record<string, unknown>) });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Database error";
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
 }

@@ -1,27 +1,33 @@
-import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@/utils/supabase/server";
+import { NextResponse } from "next/server";
+import { getDb, COL, toDto } from "@/lib/db";
 
-export async function GET(request: NextRequest) {
-  const supabase = await createClient();
+export async function GET() {
+  try {
+    const db = await getDb();
+    const [collections, counts] = await Promise.all([
+      db
+        .collection(COL.collections)
+        .find({ is_active: { $ne: false } })
+        .sort({ sort_order: 1 })
+        .toArray(),
+      db
+        .collection(COL.collectionProducts)
+        .aggregate<{ _id: number; count: number }>([
+          { $group: { _id: "$collection_id", count: { $sum: 1 } } },
+        ])
+        .toArray(),
+    ]);
 
-  const { data, error } = await supabase
-    .from("collections")
-    .select("*")
-    .eq("is_active", true)
-    .order("sort_order", { ascending: true });
+    const countMap = new Map(counts.map((c) => [c._id, c.count]));
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-
-  // Get product count for each collection
-  const collectionsWithCount = await Promise.all(
-    (data || []).map(async (col) => {
-      const { count } = await supabase
-        .from("collection_products")
-        .select("*", { count: "exact", head: true })
-        .eq("collection_id", col.id);
-      return { ...col, product_count: count || 0 };
-    })
-  );
-
-  return NextResponse.json({ collections: collectionsWithCount });
+    return NextResponse.json({
+      collections: collections.map((col) => ({
+        ...toDto(col),
+        product_count: countMap.get(col._id as unknown as number) || 0,
+      })),
+    });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Database error";
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
 }

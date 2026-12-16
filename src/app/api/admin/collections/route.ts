@@ -1,83 +1,79 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@/utils/supabase/server";
+import { getDb, COL, toDto, toDtos, nextId, escapeRegex, parsePagination, parseSort, logActivity } from "@/lib/db";
+import { requireAdmin } from "@/lib/api-auth";
 
 export async function GET(request: NextRequest) {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const auth = await requireAdmin();
+  if (auth.response) return auth.response;
 
-  const { searchParams } = new URL(request.url);
-  const search = searchParams.get("search") || "";
-  const page = parseInt(searchParams.get("page") || "1");
-  const limit = parseInt(searchParams.get("limit") || "10");
-  const sort = searchParams.get("sort") || "sort_order";
-  const order = searchParams.get("order") || "asc";
+  try {
+    const { searchParams } = new URL(request.url);
+    const search = searchParams.get("search") || "";
+    const { page, limit, skip } = parsePagination(searchParams, 10);
+    const { field, dir } = parseSort(searchParams, "sort_order", 1);
 
-  let query = supabase.from("collections").select("*", { count: "exact" });
+    const filter: Record<string, unknown> = {};
+    if (search) filter.name = { $regex: escapeRegex(search), $options: "i" };
 
-  if (search) {
-    query = query.ilike("name", `%${search}%`);
+    const db = await getDb();
+    const col = db.collection(COL.collections);
+    const [docs, total] = await Promise.all([
+      col.find(filter).sort({ [field]: dir }).skip(skip).limit(limit).toArray(),
+      col.countDocuments(filter),
+    ]);
+
+    return NextResponse.json({
+      collections: toDtos(docs),
+      total,
+      page,
+      totalPages: Math.ceil(total / limit),
+    });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Database error";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
-
-  const from = (page - 1) * limit;
-  const to = from + limit - 1;
-
-  const { data, count, error } = await query
-    .order(sort, { ascending: order === "asc" })
-    .range(from, to);
-
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-
-  return NextResponse.json({
-    collections: data || [],
-    total: count || 0,
-    page,
-    totalPages: Math.ceil((count || 0) / limit),
-  });
 }
 
 export async function POST(request: NextRequest) {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const auth = await requireAdmin();
+  if (auth.response) return auth.response;
 
-  const body = await request.json();
-  const { name, slug, description, cover_image, sort_order, is_active, product_ids } = body;
+  try {
+    const body = await request.json();
+    const { name, slug, description, cover_image, sort_order, is_active, product_ids } = body;
 
-  if (!name) return NextResponse.json({ error: "Name is required" }, { status: 400 });
+    if (!name) return NextResponse.json({ error: "Name is required" }, { status: 400 });
 
-  const { data, error } = await supabase
-    .from("collections")
-    .insert({
+    const db = await getDb();
+    const id = await nextId(COL.collections);
+    const collection = {
+      _id: id,
       name,
-      slug: slug || name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-      description,
-      cover_image,
+      slug: slug || String(name).toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+      description: description ?? null,
+      cover_image: cover_image ?? null,
       sort_order: sort_order || 0,
       is_active: is_active !== false,
-    })
-    .select()
-    .single();
+      created_at: new Date(),
+    };
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    await db.collection(COL.collections).insertOne(collection);
 
-  // Link products if provided
-  if (product_ids && product_ids.length > 0) {
-    const links = product_ids.map((pid: number, idx: number) => ({
-      collection_id: data.id,
-      product_id: pid,
-      sort_order: idx,
-    }));
-    await supabase.from("collection_products").insert(links);
+    if (Array.isArray(product_ids) && product_ids.length > 0) {
+      await db.collection(COL.collectionProducts).insertMany(
+        product_ids.map((pid: number, idx: number) => ({
+          collection_id: id,
+          product_id: Number(pid),
+          sort_order: idx,
+        }))
+      );
+    }
+
+    await logActivity(auth.session.id, "created", "product", id, { name, type: "collection" });
+
+    return NextResponse.json({ collection: toDto(collection) }, { status: 201 });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Database error";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
-
-  await supabase.from("activity_log").insert({
-    admin_id: user.id,
-    action: "created",
-    entity_type: "product",
-    entity_id: data.id,
-    details: { name, type: "collection" },
-  });
-
-  return NextResponse.json({ collection: data }, { status: 201 });
 }

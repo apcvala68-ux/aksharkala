@@ -2,7 +2,6 @@
 
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { createClient } from "@/utils/supabase/client";
 import Link from "next/link";
 import { CheckIcon } from "@/components/icons";
 
@@ -18,7 +17,6 @@ const labelClass = "block text-[11px] font-semibold uppercase mb-2";
 
 function InquiryForm() {
   const searchParams = useSearchParams();
-  const supabase = createClient();
 
   const [products, setProducts] = useState<ProductOption[]>([]);
   const [selectedProduct, setSelectedProduct] = useState<string>("");
@@ -32,11 +30,24 @@ function InquiryForm() {
   const [errorMsg, setErrorMsg] = useState("");
 
   useEffect(() => {
+    let cancelled = false;
+
     async function fetchProducts() {
-      const { data } = await supabase.from("products").select("id, title").order("id");
-      if (data) setProducts(data);
+      try {
+        const res = await fetch("/api/products");
+        const data = await res.json();
+        if (!cancelled && Array.isArray(data.products)) {
+          setProducts(data.products);
+        }
+      } catch {
+        // Dropdown is optional; a failed fetch must not block the form.
+      }
     }
+
     fetchProducts();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {

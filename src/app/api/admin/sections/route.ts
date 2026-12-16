@@ -1,16 +1,22 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/utils/supabase/server";
+import { getDb, COL, toDtos } from "@/lib/db";
+import { requireAdmin } from "@/lib/api-auth";
 
 export async function GET() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const auth = await requireAdmin();
+  if (auth.response) return auth.response;
 
-  const { data, error } = await supabase
-    .from("sections")
-    .select("*")
-    .order("sort_order");
+  try {
+    const db = await getDb();
+    const docs = await db
+      .collection(COL.sections)
+      .find({})
+      .sort({ sort_order: 1 })
+      .toArray();
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  return NextResponse.json(data);
+    return NextResponse.json(toDtos(docs));
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Database error";
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
 }

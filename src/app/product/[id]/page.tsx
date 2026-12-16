@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { createClient } from "@/utils/supabase/server";
+import { getDb, COL, toDto } from "@/lib/db";
 import Image from "next/image";
 import Link from "next/link";
 import ProductGallery from "@/components/ProductGallery";
@@ -101,24 +101,24 @@ function getSpecifications(product: any) {
 
 export default async function ProductDetailPage({ params }: Props) {
   const { id } = await params;
-  const supabase = await createClient();
 
   const productId = Number(id);
   if (isNaN(productId)) notFound();
 
-  const { data: product } = await supabase
-    .from("products")
-    .select("*")
-    .eq("id", productId)
-    .single();
+  const db = await getDb();
+  const productDoc = await db
+    .collection(COL.products)
+    .findOne({ _id: productId as unknown as never });
 
-  if (!product) notFound();
+  if (!productDoc) notFound();
+  const product = toDto<any>(productDoc);
 
-  const { data: relatedProducts } = await supabase
-    .from("products")
-    .select("*")
-    .neq("id", productId)
-    .limit(4);
+  const relatedDocs = await db
+    .collection(COL.products)
+    .find({ _id: { $ne: productId } })
+    .limit(4)
+    .toArray();
+  const relatedProducts = relatedDocs.map((d) => toDto<any>(d));
 
   const images = product.images?.length ? product.images : [];
   const specs = getSpecifications(product);

@@ -1,29 +1,28 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { updateSession } from "@/utils/supabase/middleware";
+
+const SESSION_COOKIE = "aksharkala_admin";
 
 export async function proxy(request: NextRequest) {
-  const response = await updateSession(request);
+  const pathname = request.nextUrl.pathname;
+  const hasSession = Boolean(request.cookies.get(SESSION_COOKIE)?.value);
 
-  // Protect admin routes
-  if (request.nextUrl.pathname.startsWith("/admin")) {
-    const supabaseToken = request.cookies.get("sb-swhjjgsyufuxeprlwxeb-auth-token")?.value;
+  if (pathname.startsWith("/admin")) {
+    const isLoginPage = pathname === "/admin/login";
 
-    // If no token and not on login page, redirect to login
-    if (!supabaseToken && !request.nextUrl.pathname.startsWith("/admin/login")) {
+    if (!hasSession && !isLoginPage) {
       const loginUrl = request.nextUrl.clone();
       loginUrl.pathname = "/admin/login";
       return NextResponse.redirect(loginUrl);
     }
 
-    // If has token and on login page, redirect to admin dashboard
-    if (supabaseToken && request.nextUrl.pathname === "/admin/login") {
+    if (hasSession && isLoginPage) {
       const adminUrl = request.nextUrl.clone();
       adminUrl.pathname = "/admin";
       return NextResponse.redirect(adminUrl);
     }
   }
 
-  return response;
+  return NextResponse.next();
 }
 
 export const config = {
